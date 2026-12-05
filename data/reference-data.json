@@ -1,7 +1,7 @@
 {
   "meta": {
     "dataset": "PackRight airline baggage reference data",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "currency": "USD",
     "defaultScope": "US domestic, main-cabin economy, one-way per passenger",
     "reviewIntervalDays": 30,
@@ -106,7 +106,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Checked against the airline's own pages on 2026-11-04. Carry-on 22x14x9 in and personal item 18x14x8 in are unchanged (carry-on page). American repriced checked bags on 18 May 2026: Main Cabin 1st bag $40->$50 and 2nd bag $45->$60 at the airport, Basic Economy $40->$55 and $45->$65. 3rd bag $200, 4th and each additional $200. Overweight and oversize are now per-airline bands from the oversize-and-overweight page: overweight 51-53 lb $30, 54-70 lb $100, 71-100 lb $200; oversize 63-65 linear in $30, 66-115 linear in $200. American prices the online (prepaid) bag at $5 less.",
-      "retrieved_at": "2026-11-04T17:52:04.225Z"
+      "retrieved_at": "2026-12-04T23:23:38.526Z"
     },
     {
       "id": "dl",
@@ -257,7 +257,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Each ticket includes one personal item. Purchased bundles and individual bags have separate allowances. See https://www.flyfrontier.com/optional-services/ for acceptance limits and booking-date charges.",
-      "retrieved_at": "2026-11-06T02:59:27Z"
+      "retrieved_at": "2026-12-04T23:23:38.433Z"
     },
     {
       "id": "wn",
@@ -289,18 +289,19 @@
             "max_linear_dim": 80,
             "amount": 200
           }
-        ]
+        ],
+        "single_excess_fee": true
       },
       "source_url": "https://support.southwest.com/helpcenter/article/checked-baggage-policy",
       "source_title": "Southwest Airlines - Checked baggage policy",
       "effective_date": "2026-04-18",
-      "verified_at": "2026-11-04",
-      "verified_by": "Mavis (M9 source verification pass)",
+      "verified_at": null,
+      "verified_by": null,
       "scope": "US domestic, main-cabin economy, one-way, per passenger, paid at the airport",
       "currency": "USD",
-      "status": "verified",
-      "change_note": "Checked against the airline's own pages on 2026-11-04. Carry-on 24x16x10 in, 50 lb and 62 linear inch checked limits are unchanged. Southwest publishes no personal-item dimensions at all - it says only that the item goes under the seat in front of you - so the carried-over 16x13.5x8.5 in is now recorded as not published. The Basic Fare now charges $45 for the 1st bag and $55 for the 2nd, where the seed had two free bags (the allowance changed for itineraries ticketed on or after 18 April 2026); 3rd and each additional bag $150. Overweight 51-70 lb $100 and 71-100 lb $200; oversize 63-80 linear in $200, each on top of the standard bag fee.",
-      "retrieved_at": "2026-11-04T18:09:02.088Z"
+      "status": "unverified",
+      "change_note": "Checked against the airline's own pages on 2026-11-04. Carry-on 24x16x10 in, 50 lb and 62 linear inch checked limits are unchanged. Southwest publishes no personal-item dimensions at all - it says only that the item goes under the seat in front of you - so the carried-over 16x13.5x8.5 in is now recorded as not published. The Basic Fare now charges $45 for the 1st bag and $55 for the 2nd, where the seed had two free bags (the allowance changed for itineraries ticketed on or after 18 April 2026); 3rd and each additional bag $150. Southwest lists excess surcharges of $100 at 51–70 lb, $200 at 71–100 lb, and $200 at 63–80 linear in. The December 4 fee table lists a single $200 surcharge for a bag that is both oversized and overweight.",
+      "retrieved_at": "2026-12-04T23:24:41.837Z"
     },
     {
       "id": "as",
@@ -343,7 +344,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Checked against the airline's own pages on 2026-11-04. Carry-on 22x14x9 in and the 50 lb / 62 linear inch checked limits are unchanged. Alaska publishes no personal-item dimensions - it says only that one small personal item is allowed - so the carried-over 14x11x9 in is now recorded as not published. Airport fees for tickets ticketed on or after 10 April 2026 are $45 for the 1st bag and $55 for the 2nd (was $35 and $45); 3rd bag $200 and $200 for each additional bag. Overweight 51-70 lb $100 and 71-100 lb $200; oversize 63-115 linear in $200.",
-      "retrieved_at": "2026-11-04T18:05:49.760Z"
+      "retrieved_at": "2026-12-04T23:23:38.988Z"
     },
     {
       "id": "b6",
@@ -467,7 +468,7 @@
       "source_url": "https://www.aircanada.com/us/en/aco/home/legal/products-and-services.html",
       "source_title": "Air Canada - Products and services (baggage)",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T18:07:17.776Z",
+      "retrieved_at": "2026-12-04T23:23:39.425Z",
       "verified_at": "2026-11-04",
       "verified_by": "Mavis (M9 source verification pass)",
       "scope": "Air Canada, mainland US to Canada, one way, published US-dollar base before tax. Excludes through international itineraries, status and cards. Basic restriction applies to tickets issued January 3, 2025 onward.",
@@ -500,10 +501,10 @@
       "source_url": "https://www.westjet.com/en-us/flights/fees",
       "source_title": "WestJet - Service fees",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T17:51:11.846Z",
+      "retrieved_at": "2026-12-04T23:23:38.978Z",
       "verified_at": "2026-11-04",
       "verified_by": "Mavis (M9 source verification pass)",
-      "scope": "Within Canada and the U.S., Econo, one-way, per passenger, paid at the airport (WestJet publishes a tax-inclusive range; the lowest published figure is recorded and the range noted)",
+      "scope": "Within Canada and the U.S., Econo, one-way, per passenger, paid at the airport (WestJet lists fee ranges by market and purchase timing. Check your itinerary for the actual fee)",
       "currency": "USD",
       "status": "verified",
       "change_note": "Fees including excess charges vary by departure, tax and purchase timing. Use the amount quoted by WestJet."
@@ -581,7 +582,7 @@
       "source_url": "https://www.aerlingus.com/localized/en/modals/baggage-information.html",
       "source_title": "Aer Lingus – baggage information",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.192Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "Transatlantic, one-way, per passenger (Aer Lingus prices bags by destination distance and by booking channel; the published 23 kg airport rate is recorded)",
@@ -683,7 +684,7 @@
       "source_url": "https://www.hawaiianairlines.com/content/travel-info/baggage/checked-bags",
       "source_title": "Alaska and Hawaiian – checked baggage",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.946Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "Alaska/Hawaiian North American flights ticketed on or after April 10, 2026. Excludes travel wholly within Hawaii and status or resident benefits.",
@@ -696,8 +697,17 @@
       "slug": "allegiant-air",
       "name": "Allegiant Air",
       "iata_code": "G4",
-      "personal_item": null,
-      "carry_on": null,
+      "personal_item": {
+        "length": 18,
+        "width": 14,
+        "height": 8
+      },
+      "carry_on": {
+        "length": 22,
+        "width": 16,
+        "height": 10,
+        "weight": null
+      },
       "checked": {
         "weight": 50,
         "linear_dim": 80,
@@ -707,13 +717,13 @@
       "source_url": "https://www.allegiantair.com/baggage-1",
       "source_title": "Allegiant Air - Carry-On and Checked Baggage Policy, Size & Fees",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T17:53:15.013Z",
-      "verified_at": "2026-11-04",
-      "verified_by": "Mavis (M9 source verification pass)",
+      "retrieved_at": "2026-12-04T23:23:39.293Z",
+      "verified_at": null,
+      "verified_by": null,
       "scope": "US domestic, main-cabin economy, one-way, per passenger (Allegiant prices every bag for the route and the date, and its own calculator labels its figures estimates)",
       "currency": "USD",
-      "status": "verified",
-      "change_note": "Checked against the airline's own page on 2026-11-04. Allegiant allows one free personal item that must be stored completely under the seat in front of you, one carry-on bag per passenger that must fit in the overhead bin, and up to four pre-purchased checked bags of up to 50 lb and 80 linear inches. It publishes no dimensions for the personal item or the carry-on, and no single bag price: its own bag fee calculator says \"bag fees listed are estimates and may be subject to change at the time of booking or check-in\". The base checked-bag fee and the carry-on fee are therefore left unpriced rather than quoted from an estimate, and no overweight or oversize amount is recorded: Allegiant states that additional charges apply for a bag over 50 lb or over 80 linear inches, but publishes the figure only through that calculator. NOTE: Allegiant and Sun Country announced a proposed merger on 11 January 2026 which was still awaiting regulatory approval on the date of this check."
+      "status": "unverified",
+      "change_note": "Checked against the airline's own page on 2026-11-04. Allegiant allows one free personal item that must be stored completely under the seat in front of you, one carry-on bag per passenger that must fit in the overhead bin, and up to four pre-purchased checked bags of up to 50 lb and 80 linear inches. On 2026-12-04, Allegiant listed a personal-item limit of 18 x 14 x 8 in and a carry-on limit of 22 x 16 x 10 in. Its own bag fee calculator says \"bag fees listed are estimates and may be subject to change at the time of booking or check-in\". Base carry-on and checked-bag fees vary by route and when you add the bag. Allegiant lists excess charges separately on its optional-services fee page. NOTE: Allegiant and Sun Country announced a proposed merger on 11 January 2026 which was still awaiting regulatory approval on the date of this check."
     },
     {
       "id": "bz",
@@ -793,7 +803,7 @@
       "source_url": "https://www.aveloair.com/optional-services",
       "source_title": "Avelo – optional services",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.518Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "US domestic base fare, one way. Individual bag prices vary by itinerary and purchase time.",
@@ -822,7 +832,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Basic Economy airport fees on tickets issued on or after 18 May 2026: 1st bag $40->$55, 2nd bag $45->$65 (American adds $5 to the 1st and 2nd bag for Basic Economy), 3rd bag $200. Prepaid prices are $50 and $60.",
-      "retrieved_at": "2026-11-04T17:52:04.225Z"
+      "retrieved_at": "2026-12-04T23:23:38.526Z"
     },
     {
       "id": "aa-main",
@@ -843,7 +853,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Main Cabin airport fees on tickets issued on or after 18 May 2026: 1st bag $40->$50, 2nd bag $45->$60, 3rd bag $200, 4th and each additional $200. Prepaid prices are $45 and $55.",
-      "retrieved_at": "2026-11-04T17:52:04.225Z"
+      "retrieved_at": "2026-12-04T23:23:38.526Z"
     },
     {
       "id": "dl-basic",
@@ -948,7 +958,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Basic includes one personal item. An overhead bag and checked bags can be bought separately at itinerary-specific prices. See https://www.flyfrontier.com/travel/travel-info/bag-options/",
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.680Z",
       "carry_on_purchasable": true
     },
     {
@@ -970,7 +980,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "One personal item and one carry-on are included. Checked bags are separately priced for the itinerary.",
-      "retrieved_at": "2026-11-06T02:59:27Z"
+      "retrieved_at": "2026-12-04T23:23:39.713Z"
     },
     {
       "id": "f9-premium",
@@ -991,7 +1001,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "One personal item and one carry-on are included. Checked bags are separately priced for the itinerary.",
-      "retrieved_at": "2026-11-06T02:59:27Z"
+      "retrieved_at": "2026-12-04T23:23:39.713Z"
     },
     {
       "id": "f9-business",
@@ -1012,7 +1022,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "One personal item and one carry-on are included. The first two checked bags each have a 50 lb allowance. Further bags are priced for the itinerary and use the standard weight limit.",
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.713Z",
       "included_checked_weight": 50
     },
     {
@@ -1034,7 +1044,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "The seed modelled two free checked bags. For itineraries ticketed on or after 18 April 2026 the Basic Fare charges $45 for the 1st bag and $55 for the 2nd, so first_checked_fee 0->$45 and second_checked_fee 0->$55. 3rd and each additional bag $150. A carry-on bag and a personal item remain included.",
-      "retrieved_at": "2026-11-04T18:09:02.088Z"
+      "retrieved_at": "2026-12-04T23:24:50.298Z"
     },
     {
       "id": "as-saver",
@@ -1055,7 +1065,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Saver airport fees for tickets ticketed on or after 10 April 2026: 1st bag $35->$45, 2nd bag $45->$55, 3rd bag $200, 4th and each additional bag $200. A carry-on bag and a personal item are included.",
-      "retrieved_at": "2026-11-04T18:05:49.760Z"
+      "retrieved_at": "2026-12-04T23:23:38.988Z"
     },
     {
       "id": "as-main",
@@ -1076,7 +1086,7 @@
       "currency": "USD",
       "status": "verified",
       "change_note": "Main Cabin airport fees for tickets ticketed on or after 10 April 2026: 1st bag $35->$45, 2nd bag $45->$55, 3rd bag $200, 4th and each additional bag $200. A carry-on bag and a personal item are included.",
-      "retrieved_at": "2026-11-04T18:05:49.760Z"
+      "retrieved_at": "2026-12-04T23:23:38.988Z"
     },
     {
       "id": "b6-bluebasic",
@@ -1175,7 +1185,7 @@
       "source_url": "https://www.aircanada.com/us/en/aco/home/legal/products-and-services.html",
       "source_title": "Air Canada - Products and services (baggage)",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T18:07:17.776Z",
+      "retrieved_at": "2026-12-04T23:23:39.425Z",
       "verified_at": "2026-11-04",
       "verified_by": "Mavis (M9 source verification pass)",
       "scope": "Air Canada, mainland US to Canada, one way, published US-dollar base before tax. Excludes through international itineraries, status and cards. Basic restriction applies to tickets issued January 3, 2025 onward.",
@@ -1196,7 +1206,7 @@
       "source_url": "https://www.aircanada.com/us/en/aco/home/legal/products-and-services.html",
       "source_title": "Air Canada - Products and services (baggage)",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T18:07:17.776Z",
+      "retrieved_at": "2026-12-04T23:23:39.425Z",
       "verified_at": "2026-11-04",
       "verified_by": "Mavis (M9 source verification pass)",
       "scope": "Air Canada, mainland US to Canada, one way, published US-dollar base before tax. Excludes through international itineraries, status and cards. Basic restriction applies to tickets issued January 3, 2025 onward.",
@@ -1217,7 +1227,7 @@
       "source_url": "https://www.westjet.com/en-us/flights/fees",
       "source_title": "WestJet – fees by fare and purchase stage",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:38.978Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "WestJet-operated Canada/US travel, excluding Europe/Asia connections. Base fare without Extended Comfort. Obtain the bag price for your departure and payment stage.",
@@ -1259,7 +1269,7 @@
       "source_url": "https://www.westjet.com/en-us/flights/fees",
       "source_title": "WestJet – fees by fare and purchase stage",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:38.978Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "WestJet-operated Canada/US travel, excluding Europe/Asia connections. Base fare without Extended Comfort. Obtain the bag price for your departure and payment stage.",
@@ -1322,7 +1332,7 @@
       "source_url": "https://www.aerlingus.com/localized/en/modals/baggage-information.html",
       "source_title": "Aer Lingus – North America baggage rules",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.192Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "Transatlantic, one-way, per passenger (Aer Lingus prices bags by destination distance and by booking channel; the published 23 kg airport rate is recorded)",
@@ -1365,7 +1375,7 @@
       "source_url": "https://www.hawaiianairlines.com/content/travel-info/baggage/checked-bags",
       "source_title": "Alaska and Hawaiian – checked baggage",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.946Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "Alaska/Hawaiian North American flights ticketed on or after April 10, 2026. Excludes travel wholly within Hawaii and status or resident benefits.",
@@ -1386,7 +1396,7 @@
       "source_url": "https://www.alaskaair.com/content/travel-info/flight-experience/saver",
       "source_title": "Alaska and Hawaiian – Saver fare",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:40.819Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "Alaska/Hawaiian North American flights ticketed on or after April 10, 2026. Excludes travel wholly within Hawaii and status or resident benefits.",
@@ -1407,7 +1417,7 @@
       "source_url": "https://www.allegiantair.com/baggage-1",
       "source_title": "Allegiant Air - Carry-On and Checked Baggage Policy, Size & Fees",
       "effective_date": null,
-      "retrieved_at": "2026-11-04T17:53:15.013Z",
+      "retrieved_at": "2026-12-04T23:23:39.293Z",
       "verified_at": "2026-11-04",
       "verified_by": "Mavis (M9 source verification pass)",
       "scope": "US domestic, main-cabin economy, one-way, per passenger (Allegiant prices every bag for the route and the date, and its own calculator labels its figures estimates)",
@@ -1514,7 +1524,7 @@
       "source_url": "https://www.aveloair.com/optional-services",
       "source_title": "Avelo – optional services",
       "effective_date": null,
-      "retrieved_at": "2026-11-06T02:59:27Z",
+      "retrieved_at": "2026-12-04T23:23:39.518Z",
       "verified_at": "2026-11-06",
       "verified_by": "Oak & Main policy review (Codex)",
       "scope": "US domestic base fare, one way. Individual bag prices vary by itinerary and purchase time.",
