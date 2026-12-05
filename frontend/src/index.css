@@ -102,6 +102,21 @@ body {
   background: var(--color-accent-primary);
 }
 
+/* Mobile-only tap-target repair: bare checkboxes and footer links render below
+   the 24px minimum on touch widths. Desktop geometry is untouched. */
+@media (max-width: 639px) {
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+  footer nav a {
+    padding-block: 8px;
+  }
+  label.block {
+    padding-block: 6px;
+  }
+}
+
 /* The interface is a single dark theme by design. Honour a user's request for
    less motion rather than animating regardless. */
 @media (prefers-reduced-motion: reduce) {
