@@ -34,7 +34,7 @@ const FOOTER_LINKS = [
 function Header() {
   return (
     <header className="fixed top-0 w-full glass z-50 border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-auto min-h-16 sm:h-16 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
         <Link
           to="/"
           className="flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
@@ -47,14 +47,14 @@ function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex gap-3 sm:gap-4 overflow-x-auto">
+        <nav aria-label="Primary" className="flex w-full sm:w-auto gap-2 sm:gap-4 overflow-x-auto">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 [
-                  'text-sm font-medium whitespace-nowrap transition-colors rounded px-1 py-1',
+                  'text-sm font-medium whitespace-nowrap transition-colors rounded px-0.5 sm:px-1 py-2 sm:py-1',
                   'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary',
                   isActive ? 'text-white' : 'text-text-muted hover:text-white',
                 ].join(' ')
@@ -126,7 +126,7 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto"
+        className="flex-1 pt-36 sm:pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto"
       >
         <Routes>
           <Route path="/" element={<Home />} />
