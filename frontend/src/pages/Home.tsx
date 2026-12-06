@@ -321,7 +321,7 @@ export default function Home() {
           </p>
 
           {/* Reference-data status region (audit issue P0-06). */}
-          <div role="status" aria-live="polite" className="mb-4 empty:mb-0">
+          <div role="status" aria-live="polite" className="mb-4 empty:mb-0 min-h-9 lg:min-h-0">
             {referenceStatus === 'loading' ? (
               <p className="text-sm text-text-muted">Loading airline rules...</p>
             ) : null}
@@ -488,7 +488,7 @@ export default function Home() {
 
       <div className="lg:col-span-8 space-y-6">
         {/* Calculation status region (audit issue P0-06). */}
-        <div role="status" aria-live="polite" className="empty:hidden">
+        <div role="status" aria-live="polite" className="max-lg:min-h-5 lg:empty:hidden">
           {calcStatus === 'loading' ? (
             <p className="text-sm text-text-muted flex items-center gap-2">
               <span
