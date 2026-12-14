@@ -75,7 +75,12 @@ export default function KnapsackAllocator({
   }
 
   return (
-    <section className="glass-panel p-6" aria-labelledby={`${baseId}-heading`}>
+    <section
+      id="smart-packing-allocator"
+      data-aeo-interactive="true"
+      className="glass-panel p-6"
+      aria-labelledby={`${baseId}-heading`}
+    >
       <div className="flex items-center gap-3 mb-2">
         <span className="p-2 bg-premium-700 rounded-lg">
           <Backpack className="w-5 h-5 text-accent-secondary" aria-hidden="true" />

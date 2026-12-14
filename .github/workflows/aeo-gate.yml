@@ -1,0 +1,76 @@
+name: AEO Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aeo-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aeo-gate:
+    name: AEO Compile & Lint Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python AEO dependencies
+        run: python -m pip install --upgrade pip beautifulsoup4 httpx
+
+      - name: Install frontend dependencies and build prerendered site
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Compile AX Markdown mirrors, llms.txt, and kv_upload.json
+        run: python scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir frontend/dist
+
+      - name: Run Master AEO Build Linter
+        run: python scripts/aeo_build_linter.py --config aeo.config.json --dist-dir frontend/dist
+
+      - name: Run AEO Cosine Similarity Gate (when GEMINI_API_KEY is configured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/aeo_cosine_gate.py --config aeo.config.json --dist-dir frontend/dist
+
+      - name: Verify llms.txt size (< 4096 bytes), zero UTM params, and kv_upload.json output
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+
+          llms = Path("frontend/dist/llms.txt")
+          assert llms.is_file(), "Missing frontend/dist/llms.txt"
+          llms_bytes = llms.read_bytes()
+          assert len(llms_bytes) < 4096, f"llms.txt too large: {len(llms_bytes)} bytes"
+          assert not re.search(r"[?&]utm_", llms.read_text(encoding="utf-8"), re.I), "UTM parameter found in llms.txt"
+
+          kv_path = Path("frontend/dist/_aeo_kv/kv_upload.json")
+          assert kv_path.is_file(), "Missing frontend/dist/_aeo_kv/kv_upload.json"
+          entries = json.loads(kv_path.read_text(encoding="utf-8"))
+          assert isinstance(entries, list) and len(entries) >= 3, f"Unexpected kv_upload.json entries: {len(entries)}"
+          print(f"Verified llms.txt ({len(llms_bytes)} bytes) and kv_upload.json ({len(entries)} entries).")
+          PY
+
+      - name: Upload kv_upload.json artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-kv-upload
+          path: frontend/dist/_aeo_kv/kv_upload.json
+          if-no-files-found: error

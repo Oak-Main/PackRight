@@ -113,6 +113,13 @@ export const REVIEW_INTERVAL_DAYS: number = raw.meta.reviewIntervalDays
 export const RETRIEVAL_MAX_AGE_DAYS: number = raw.meta.retrievalMaxAgeDays ?? 90
 export const DEFAULT_SCOPE: string = raw.meta.defaultScope
 
+/** Most recent UTC retrieval timestamp across all bundled airline and fare records. */
+export const LATEST_RETRIEVED_AT: string = [...raw.airlines, ...raw.fareFamilies]
+  .map((record) => record.retrieved_at)
+  .filter((value): value is string => typeof value === 'string' && value.length > 0)
+  .sort()
+  .at(-1) ?? ''
+
 /**
  * Narrows a raw dataset value to the documented status enum.
  *

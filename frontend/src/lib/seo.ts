@@ -10,9 +10,10 @@
  * or JSON-LD) and P1-17 (no Open Graph, X card, or structured data).
  */
 
-import { airlines, retiredAirlines } from './data'
+import { airlines, DATASET_VERSION, LATEST_RETRIEVED_AT, retiredAirlines } from './data'
 import { airlineFaqs } from './airlineFaq'
 import { checkerFaqs, explainerFaqs } from './explainerFaq'
+import { HOME_FAQS, HOME_LAST_UPDATED } from './homeFaq'
 import { LEGAL_ENTITY, MAILING_ADDRESS } from './site'
 
 export const SITE_URL = 'https://www.luggageliason.com'
@@ -33,6 +34,7 @@ export interface PageMeta {
 }
 
 const organization = {
+  '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
@@ -55,6 +57,24 @@ const organization = {
   },
 }
 
+const dataset = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': `${SITE_URL}/#dataset`,
+  name: `PackRight Airline Baggage Reference Dataset (v${DATASET_VERSION})`,
+  version: DATASET_VERSION,
+  url: `${SITE_URL}/airlines`,
+  description: `Sourced personal-item dimensions, carry-on size and weight limits, checked-bag fees, overweight and oversize bands, and airline credit card bag waivers across ${airlines.length} U.S. and international carriers, paired with U.S. DOT 14 CFR § 260.5, 14 CFR § 254.4, and Montreal Convention Article 22(2) protections.`,
+  dateModified: LATEST_RETRIEVED_AT || HOME_LAST_UPDATED,
+  isAccessibleForFree: true,
+  creator: { '@id': `${SITE_URL}/#organization` },
+  citation: [
+    'https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.5',
+    'https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-254/section-254.4',
+    'https://www.icao.int/secretariat/legal/Pages/2024_Revised_Limits_of_Liability_Under_the_Montreal_Convention_1999.aspx',
+  ],
+}
+
 const webApplication = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -63,11 +83,13 @@ const webApplication = {
   url: SITE_URL,
   applicationCategory: 'TravelApplication',
   operatingSystem: 'Any modern web browser',
-  browserRequirements: 'Requires JavaScript for the interactive calculator.',
+  browserRequirements: 'Works on initial render with built-in dataset; JavaScript enables interactive packing and live API checks.',
+  softwareVersion: DATASET_VERSION,
+  dateModified: HOME_LAST_UPDATED,
   description:
-    'Estimate airline baggage fees, compare carry-on and personal-item limits, and plan a lighter trip.',
+    'Estimate airline baggage fees, compare carry-on and personal-item limits, and check U.S. DOT delayed-bag refund and liability protections with PackRight.',
   isAccessibleForFree: true,
-  publisher: organization,
+  publisher: { '@id': `${SITE_URL}/#organization` },
 }
 
 const breadcrumb = (trail: Array<{ name: string; path: string }>) => ({
@@ -100,7 +122,7 @@ export const STATIC_PAGES: PageMeta[] = [
       'Estimate airline baggage fees, compare carry-on and personal-item limits, and plan a lighter trip with PackRight. Always verify final fees with your airline.',
     changefreq: 'weekly',
     priority: 1.0,
-    jsonLd: [webApplication],
+    jsonLd: [organization, webApplication, dataset, faqSchema(HOME_FAQS)],
   },
   {
     path: '/airlines',
@@ -109,7 +131,11 @@ export const STATIC_PAGES: PageMeta[] = [
       'Compare baggage fees, carry-on sizes and personal-item limits across the airlines PackRight models, each with its source and review status.',
     changefreq: 'weekly',
     priority: 0.9,
-    jsonLd: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Airlines', path: '/airlines' }])],
+    jsonLd: [
+      organization,
+      dataset,
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Airlines', path: '/airlines' }]),
+    ],
   },
   {
     path: '/carry-on-size-checker',
@@ -274,10 +300,17 @@ const escapeJsonLd = (value: unknown): string =>
 /** Renders the full head fragment for a page. Used by the prerenderer. */
 export function renderHeadTags(meta: PageMeta): string {
   const canonical = `${SITE_URL}${meta.path === '/404' ? '/404' : meta.path}`
+  const mdAlternate =
+    meta.path === '/'
+      ? `${SITE_URL}/index.md`
+      : meta.path === '/airlines'
+        ? `${SITE_URL}/airlines.md`
+        : null
   const tags = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}">`,
     `<link rel="canonical" href="${canonical}">`,
+    ...(mdAlternate ? [`<link rel="alternate" type="text/markdown" href="${mdAlternate}">`] : []),
     meta.noindex
       ? '<meta name="robots" content="noindex, follow">'
       : '<meta name="robots" content="index, follow, max-image-preview:large">',

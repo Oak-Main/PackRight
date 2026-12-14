@@ -48,3 +48,24 @@
 
 /offline.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Link: <https://www.luggageliason.com/index.md>; rel="alternate"; type="text/markdown"
+
+/airlines
+  Link: <https://www.luggageliason.com/airlines.md>; rel="alternate"; type="text/markdown"
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600
+
+/aeo/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600

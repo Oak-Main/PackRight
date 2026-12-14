@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "origin": "https://www.luggageliason.com",
+  "name": "PackRight (www.luggageliason.com)",
+  "description": "Airline baggage fee calculator, orientation-insensitive carry-on size checker, sourced 17-carrier directory, and U.S. DOT delayed and damaged baggage protection guide.",
+  "stale_blacklist": [
+    "We could not update your estimate",
+    "We could not refresh airline rules",
+    "We could not work out your estimate",
+    "DOT rule 2026-13450"
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "title": "Airline Baggage Fee Calculator & Carry-On Size Checker | PackRight",
+      "description": "Estimate one-way airline baggage fees, carry-on and personal-item fit, card waivers, and U.S. DOT 14 CFR § 260.5 / § 254.4 & Montreal Convention 1,519 SDR baggage protections."
+    },
+    {
+      "id": "airlines",
+      "path": "/airlines",
+      "file": "airlines/index.html",
+      "title": "Airline Baggage Fees and Carry-On Limits | PackRight",
+      "description": "Compare personal-item sizes, carry-on limits, checked-bag weight ceilings, direct airline policy source URLs, and UTC retrieval timestamps across 17 carriers."
+    }
+  ],
+  "vector_targets": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "section_id": "dot-delayed-and-damaged-baggage-rules",
+      "queries": [
+        "When am I entitled to an automatic checked-bag fee refund under 14 CFR 260.5 and what are the $4,700 domestic and 1,519 SDR international baggage liability caps?"
+      ]
+    },
+    {
+      "path": "/airlines",
+      "file": "airlines/index.html",
+      "section_id": "packright-airline-baggage-directory",
+      "queries": [
+        "How do I estimate airline carry-on fit and checked bag fees across U.S. carriers with sourced policy timestamps?"
+      ]
+    }
+  ]
+}
