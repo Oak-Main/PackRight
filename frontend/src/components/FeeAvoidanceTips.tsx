@@ -85,7 +85,12 @@ export default function FeeAvoidanceTips({ result, airline }: Props) {
   if (tips.length === 0) return null
 
   return (
-    <section className="glass-panel p-6" aria-labelledby="fee-tips-heading">
+    <section
+      id="fee-avoidance-tips"
+      data-aeo-interactive="true"
+      className="glass-panel p-6"
+      aria-labelledby="fee-tips-heading"
+    >
       <div className="flex items-center gap-3 mb-4">
         <span className="p-2 bg-premium-700 rounded-lg">
           <Lightbulb className="w-5 h-5 text-accent-secondary" aria-hidden="true" />
