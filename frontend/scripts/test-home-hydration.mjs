@@ -80,6 +80,16 @@ for (const airline of dataset.airlines) {
   }
 }
 
+// JetBlue's displayed FAQ (including JSON-LD) and worked example must describe both scenarios.
+const jetBlueHtml = await readFile(join(distDir, 'airlines', 'jetblue-airways', 'baggage-fees', 'index.html'), 'utf8')
+assert.match(jetBlueHtml, /off-peak \$120/)
+assert.match(jetBlueHtml, /holiday peak \$140/)
+assert.match(jetBlueHtml, /off-peak \$60 first \/ \$75 second/)
+assert.match(jetBlueHtml, /\$70 first \/ \$85 second/)
+assert.match(jetBlueHtml, /November 3, 2026/)
+assert.match(jetBlueHtml, /January 18, 2027/)
+assert.match(jetBlueHtml, /https:\/\/www\.jetblue\.com\/legal\/fees#checked-bags/)
+
 console.log(
   `Hydration & AEO smoke tests passed: / hydrates cleanly on dataset v${version} (0 error banners) and /airlines preserves all ${dataset.airlines.length} carriers with source URLs.`,
 )

@@ -3,7 +3,7 @@ import { CalculatorCta, PageHeader, Prose } from '../components/Page'
 import { ProvenanceNote, ReviewPendingBanner } from '../components/Provenance'
 import NotFound from './NotFound'
 import { airlineBySlug, benefitsForAirline, faresForAirline, isReviewPending, retiredAirlines } from '../lib/data'
-import { airlineFaqs } from '../lib/airlineFaq'
+import { airlineFaqs, JETBLUE_FEE_SCOPE, JETBLUE_FEE_SOURCE } from '../lib/airlineFaq'
 import { formatDimensions, formatMoney, formatWeight } from '../lib/format'
 
 export default function AirlineDetail() {
@@ -99,6 +99,12 @@ export default function AirlineDetail() {
         <h2 id="fares-heading" className="text-2xl font-semibold text-white mb-4">
           What each fare includes
         </h2>
+        {airline.id === 'b6' ? (
+          <p className="mb-3 text-sm text-text-muted">
+            Table shows off-peak checked-bag fees. {JETBLUE_FEE_SCOPE}{' '}
+            <a href={JETBLUE_FEE_SOURCE} className="underline">JetBlue fee table and peak dates</a>.
+          </p>
+        ) : null}
         <div className="overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full text-sm min-w-[680px]">
             <caption className="sr-only">{airline.name} fare families and checked bag fees</caption>
@@ -186,7 +192,16 @@ export default function AirlineDetail() {
           A worked example
         </h2>
         <Prose>
-          <p>
+          {airline.id === 'b6' ? (
+            <p>
+              Two people flying U.S. domestic Main Base or Main, each with one standard checked bag,
+              no included bag or card benefit, booked November 3, 2026 or later and paying within 24
+              hours of departure: <strong>off-peak $120</strong> ($60 each);{' '}
+              <strong>holiday peak $140</strong> ($70 each, December 1, 2026 through January 18, 2027),
+              one way. The calculator uses the off-peak base price; check{' '}
+              <a href={JETBLUE_FEE_SOURCE}>JetBlue&apos;s fee table</a> for your travel dates.
+            </p>
+          ) : <p>
             Say two people fly {airline.name} on {fares[0]?.name ?? 'a standard fare'} with one checked
             bag each, no card benefit.{' '}
             {fares[0]?.first_checked_fee != null ? (
@@ -201,7 +216,7 @@ export default function AirlineDetail() {
               </>
             )}{' '}
             This is an example of how the calculator works, not a price guarantee.
-          </p>
+          </p>}
         </Prose>
       </section>
 

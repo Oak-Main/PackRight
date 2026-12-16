@@ -20,6 +20,7 @@ import {
   LATEST_RETRIEVED_AT,
 } from '../lib/data'
 import { HOME_FAQS, HOME_LAST_UPDATED } from '../lib/homeFaq'
+import { JETBLUE_FEE_SCOPE, JETBLUE_FEE_SOURCE } from '../lib/airlineFaq'
 import { calculateLocalFees, getDefaultFareId } from '../lib/localFees'
 import { formatDimensions, formatMoney, formatTimestamp } from '../lib/format'
 
@@ -770,6 +771,15 @@ export default function Home() {
             ) : null}
           </div>
 
+          {airlineId === 'b6' ? (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
+              <p><strong>JetBlue off-peak estimate only.</strong> The calculator does not use
+                departure dates or bag-purchase timing, even when you verify with our live API.
+                {' '}{JETBLUE_FEE_SCOPE}{' '}
+                <a href={JETBLUE_FEE_SOURCE} className="underline">Check JetBlue&apos;s current prices</a>.
+              </p>
+            </div>
+          ) : null}
           <div aria-busy={calcStatus === 'refreshing'}>
             <FeeMatrix result={activeResult} />
           </div>
