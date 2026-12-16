@@ -67,7 +67,7 @@ for (const ldType of ['"Organization"', '"WebApplication"', '"Dataset"', '"FAQPa
 
 // 5. /airlines preserves every carrier, direct policy source URL, and retrieval timestamp.
 assert.match(airlinesHtml, /id="packright-airline-baggage-directory"/)
-assert.match(airlinesHtml, /Last updated:\s*2026-12-14/)
+assert.match(airlinesHtml, /Last updated:\s*2026-12-15/)
 for (const airline of dataset.airlines) {
   assert.equal(
     airlinesHtml.includes(airline.name),
