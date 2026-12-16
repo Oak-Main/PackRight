@@ -19,6 +19,14 @@ export interface FaqEntry {
   answer: string
 }
 
+// Source checked 2026-12-15. The estimate engine still uses the off-peak base rate.
+export const JETBLUE_FEE_SOURCE = 'https://www.jetblue.com/legal/fees#checked-bags'
+export const JETBLUE_FEE_SCOPE =
+  'For U.S. domestic Main Base or Main tickets booked on or after November 3, 2026, ' +
+  'with standard checked bags paid within 24 hours of departure: off-peak $60 first / $75 second; ' +
+  'holiday peak December 1, 2026 through January 18, 2027 is $70 first / $85 second. ' +
+  'Earlier bookings and other payment timings: check your JetBlue booking. Last updated: 2026-12-15.'
+
 
 /** Says which fares include a personal item, from the data rather than by assertion. */
 function personalItemClause(airline: Airline): string {
@@ -91,7 +99,9 @@ export function airlineFaqs(airline: Airline): FaqEntry[] {
     })
     entries.push({
       question: `How much is a checked bag on ${airline.name}?`,
-      answer: `First checked bag, one way per passenger. ${prices.join('. ')}. See the route and conditions for each fare above.`,
+      answer: airline.id === 'b6'
+        ? `Checked baggage is priced per passenger, one way. ${JETBLUE_FEE_SCOPE}`
+        : `First checked bag, one way per passenger. ${prices.join('. ')}. See the route and conditions for each fare above.`,
     })
     const withCarryOn = fares.filter(f => f.includes_carry_on).map(f => f.name)
     const without = fares.filter(f => !f.includes_carry_on).map(f => f.name)
