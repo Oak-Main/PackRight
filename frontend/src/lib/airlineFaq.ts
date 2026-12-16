@@ -19,13 +19,13 @@ export interface FaqEntry {
   answer: string
 }
 
-// Source checked 2026-12-15. The estimate engine still uses the off-peak base rate.
-export const JETBLUE_FEE_SOURCE = 'https://www.jetblue.com/legal/fees#checked-bags'
+export { feeTable as JETBLUE_FEE_SOURCE } from '../../../shared/jetblue.ts'
 export const JETBLUE_FEE_SCOPE =
   'For U.S. domestic Main Base or Main tickets booked on or after November 3, 2026, ' +
   'with standard checked bags paid within 24 hours of departure: off-peak $60 first / $75 second; ' +
   'holiday peak December 1, 2026 through January 18, 2027 is $70 first / $85 second. ' +
-  'Earlier bookings and other payment timings: check your JetBlue booking. Last updated: 2026-12-15.'
+  'More than 24 hours ahead, the first and second bags cost $50 and $70 off-peak or $55 and $75 at peak. ' +
+  'For earlier bookings, check your JetBlue booking. Last updated: 2026-12-15.'
 
 
 /** Says which fares include a personal item, from the data rather than by assertion. */

@@ -136,3 +136,57 @@ test('a claimed standalone carry-on purchase cannot grant a restricted fare a ca
   const result = await calculate('ws-basic', [cabin('carry_on', true)], undefined, 'ws')
   assert.equal(result.passengerBreakdown[0].bags[0].status, 'unpriced')
 })
+
+async function jetBlueRequest(fields: Record<string, unknown>, bags = [checked(40)], fare = 'b6-blue', benefitIds: string[] = []) {
+  return app.request('/api/v1/calculate-fees', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ airlineId: 'b6', fareFamilyId: fare,
+      passengers: [{ id: 'a', bags, benefitIds }, { id: 'b', bags }], ...fields }),
+  }, env)
+}
+const holiday = { bookingDate: '2026-11-03', departureDate: '2026-12-20', routeScope: 'us-domestic', bagPayment: 'check-in' }
+for (const fare of ['b6-blue','b6-bluebasic']) {
+  for (const [date, checkIn, advance] of [
+    ['2026-12-01',140,110], ['2026-12-20',140,110], ['2027-01-18',140,110],
+    ['2027-01-19',120,100], ['2027-02-11',140,110], ['2027-05-19',120,100],
+    ['2027-09-08',140,110], ['2027-11-11',120,100], ['2027-12-31',140,110],
+  ] as const) {
+    test('JetBlue ' + fare + ' two first bags on ' + date, async () => {
+      for (const bagPayment of ['check-in','advance']) {
+        const response = await jetBlueRequest({ ...holiday, departureDate: date, bagPayment }, [checked(40)], fare)
+        assert.equal(response.status, 200)
+        const price = await response.json() as CalculationResponse
+        assert.equal(price.totalFee, bagPayment === 'check-in' ? checkIn : advance)
+        assert.ok(price.dataQuality.sources.some(s => s.type === 'checked_fee'))
+      }
+    })
+  }
+}
+test('JetBlue leaves unsupported or incomplete trips unpriced', async () => {
+  for (const fields of [{}, { ...holiday, bookingDate: '2026-11-02' }, { ...holiday, routeScope: 'other' },
+    { ...holiday, departureDate: '2028-01-01' }, { ...holiday, bagPayment: undefined },
+    { ...holiday, bagPayment: 'advance', bookingDate: holiday.departureDate }]) {
+    const price = await (await jetBlueRequest(fields)).json() as CalculationResponse
+    assert.equal(price.unpricedItemCount, 2)
+    assert.equal(price.passengerBreakdown[0].bags[0].fee, null)
+  }
+})
+test('JetBlue rejects malformed dates, inverted dates and invented options', async () => {
+  for (const fields of [{departureDate: '2027-02-29'}, {bookingDate: '2027-01-01'}, {bagPayment:'unknown'}, {routeScope:123}]) {
+    assert.equal((await jetBlueRequest({...holiday, ...fields})).status, 400)
+  }
+})
+test('JetBlue prices second bags, prepaid bags and excess separately', async () => {
+  for (const [fields, expected] of [[holiday,85], [{...holiday,bagPayment:'advance'},75],
+    [{...holiday,departureDate:'2027-01-20',bagPayment:'advance'},70]] as const) {
+    const price = await (await jetBlueRequest(fields,[checked(55,62,true),checked(40),checked(40)])).json() as CalculationResponse
+    assert.deepEqual(price.passengerBreakdown[0].bags.map(b => b.fee),[150,expected,200])
+  }
+})
+
+test('JetBlue Plus covers two domestic first bags, with no international quote', async () => {
+  for (const routeScope of ['us-domestic', 'other']) {
+    const price = await (await jetBlueRequest({ ...holiday, routeScope }, [checked(40)], 'b6-blue', ['b6-plus'])).json() as CalculationResponse
+    assert.deepEqual(price.passengerBreakdown.map(p => p.bags[0].fee), routeScope === 'other' ? [null, null] : [0, 0])
+  }
+})

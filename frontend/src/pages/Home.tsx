@@ -20,7 +20,8 @@ import {
   LATEST_RETRIEVED_AT,
 } from '../lib/data'
 import { HOME_FAQS, HOME_LAST_UPDATED } from '../lib/homeFaq'
-import { JETBLUE_FEE_SCOPE, JETBLUE_FEE_SOURCE } from '../lib/airlineFaq'
+import { feeTable, jetBlueSchedule, type TripPricing } from '../../../shared/jetblue.ts'
+import DepartureChecklist from '../components/DepartureChecklist'
 import { calculateLocalFees, getDefaultFareId } from '../lib/localFees'
 import { formatDimensions, formatMoney, formatTimestamp } from '../lib/format'
 
@@ -80,6 +81,16 @@ export default function Home() {
   const [airlineId, setAirlineId] = useState(DEFAULT_AIRLINE_ID)
   const [fareFamilyId, setFareFamilyId] = useState(DEFAULT_FARE_ID)
   const [bookingDate, setBookingDate] = useState('')
+  const [departureDate, setDepartureDate] = useState('')
+  const [routeScope, setRouteScope] = useState<TripPricing['routeScope']>()
+  const [bagPayment, setBagPayment] = useState<TripPricing['bagPayment']>()
+  useEffect(() => {
+    const carrier = new URLSearchParams(window.location.search).get('airline')
+    if (carrier && staticAirlines.some(a => a.id === carrier)) {
+      setAirlineId(carrier)
+      setFareFamilyId(getDefaultFareId(carrier, staticFares))
+    }
+  }, [])
   const [prepaid, setPrepaid] = useState({ carry_on: false, checked: false })
   const [extraBags, setExtraBags] = useState<ExtraBag[]>([])
   const [passengersCount, setPassengersCount] = useState(1)
@@ -111,7 +122,8 @@ export default function Home() {
   }, [filteredFares, fareFamilyId, airlineId, reference.fareFamilies])
 
   const selectedFare = filteredFares.find((f) => f.id === effectiveFareFamilyId)
-  const bookingDateApplies = airline?.overweight_fees?.some((band) => band.booking_change) ?? false
+  const isJetBlue = airlineId === 'b6'
+  const bookingDateApplies = isJetBlue || !!airline?.overweight_fees?.some((band) => band.booking_change)
   const filteredBenefits = useMemo(
     () => reference.benefits.filter((b) => b.airline_id === airlineId),
     [reference.benefits, airlineId],
@@ -153,6 +165,7 @@ export default function Home() {
       airlineId,
       fareFamilyId: effectiveFareFamilyId,
       ...(bookingDateApplies && bookingDate && { bookingDate }),
+      ...(isJetBlue && { departureDate: departureDate || undefined, routeScope, bagPayment }),
       passengers: Array.from({ length: passengersCount }, (_, i) => ({
         id: `pax-${i + 1}`,
         // The benefit is held by the first passenger. The engine applies it to
@@ -161,14 +174,27 @@ export default function Home() {
         bags,
       })),
     }
-  }, [airlineId, effectiveFareFamilyId, passengersCount, benefitId, bags, bookingDate, bookingDateApplies])
+  }, [airlineId, effectiveFareFamilyId, passengersCount, benefitId, bags, bookingDate, bookingDateApplies, isJetBlue, departureDate, routeScope, bagPayment])
 
+  const rate = isJetBlue && payload ? jetBlueSchedule(payload, effectiveFareFamilyId) : null
   const payloadKey = useMemo(() => (payload ? JSON.stringify(payload) : null), [payload])
 
   const localResult = useMemo<CalculationResult | null>(() => {
     if (!payload) return null
     return calculateLocalFees(payload, reference)
   }, [payload, reference])
+
+  const comparison = useMemo(() => {
+    if (!isJetBlue || !payload || !payload.bagPayment || !localResult || localResult.hasUnpricedItems ||
+      !bags.some(b => b.type === 'checked')) return null
+    const advance = payload.bagPayment === 'check-in'
+    const alternative = calculateLocalFees({ ...payload, bagPayment: advance ? 'advance' : 'check-in' }, reference)
+    if (!alternative || alternative.hasUnpricedItems || alternative.totalFee === localResult.totalFee) return null
+    return {
+      window: advance ? 'More than 24 hours before departure' : 'Within 24 hours of departure',
+      total: alternative.totalFee, difference: Math.abs(localResult.totalFee - alternative.totalFee),
+    }
+  }, [isJetBlue, payload, localResult, bags, reference])
 
   const hasMatchingLiveResult = liveResult !== null && payloadKey !== null && liveResult.key === payloadKey
   const activeResult = hasMatchingLiveResult ? liveResult.result : localResult
@@ -224,6 +250,9 @@ export default function Home() {
     calculateFees(payload, controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return
+        if (payload.airlineId === 'b6' && !data.dataQuality?.sources?.some(s => s.type === 'checked_fee')) {
+          throw new ApiClientError('STALE_RULES', 'The server does not yet support these dates.', 200, false)
+        }
         setLiveResult({ key: payloadKey, result: data })
         setCalcStatus('live')
         setAnnouncement(
@@ -258,6 +287,7 @@ export default function Home() {
       fareFamilyId: effectiveFareFamilyId,
       fareFamilyName: selectedFare?.name ?? effectiveFareFamilyId,
       passengersCount,
+      ...(rate && { checkedBagPricing: rate }),
       currency: computed?.currency ?? airline?.currency ?? 'USD',
       totalFee: computed?.totalFee ?? 0,
       hasUnpricedItems: computed?.hasUnpricedItems ?? false,
@@ -276,6 +306,7 @@ export default function Home() {
     airline,
     effectiveFareFamilyId,
     selectedFare,
+    rate,
     passengersCount,
   ])
 
@@ -387,7 +418,7 @@ export default function Home() {
           <span>
             {`Last updated: ${HOME_LAST_UPDATED} · Built-in PackRight dataset v${DATASET_VERSION} (${reference.airlines.length} carriers)`}
           </span>
-          {latestCheckLabel ? <span>{`Latest carrier source check: ${latestCheckLabel}`}</span> : null}
+          {latestCheckLabel ? <span>{`Base dataset retrieved: ${latestCheckLabel}`}</span> : null}
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-bold gradient-text pb-1">
@@ -395,9 +426,14 @@ export default function Home() {
         </h1>
 
         <p className="aeo-bluf text-sm sm:text-base text-text-muted leading-relaxed">
-          {`PackRight (www.luggageliason.com) estimates one-way airline baggage fees, orientation-insensitive carry-on and personal-item fit, overweight or oversize surcharges, and eligible airline credit card bag waivers across ${reference.airlines.length} U.S. and international carriers using sourced carrier policies (dataset v${DATASET_VERSION}). Every estimate surfaces direct airline policy links, retrieval timestamps, and U.S. DOT delayed-bag refund and liability protections under 14 CFR § 260.5, 14 CFR § 254.4, and Montreal Convention Article 22(2).`}
+          {`PackRight (www.luggageliason.com) estimates one-way baggage fees for ${reference.airlines.length} airlines. Choose your fare and enter your bags to check what fits, see extra charges for size or weight, and apply eligible card benefits. Each estimate links to airline policies so you can confirm the rules before paying. Dataset v${DATASET_VERSION}.`}
         </p>
 
+        <nav aria-label="Trip tools" className="flex flex-wrap gap-3 text-sm font-semibold">
+          <a href="#baggage-fee-calculator" className="rounded-xl bg-accent-primary/20 border border-accent-primary/40 px-4 py-3 text-white">Calculate my fees</a>
+          <a href="#departure-checklist" className="rounded-xl border border-white/20 px-4 py-3 text-white">Before you fly</a>
+          <Link to="/carry-on-size-checker" className="rounded-xl border border-white/20 px-4 py-3 text-white">Check carry-on fit</Link>
+        </nav>
         <aside
           aria-label="Key facts"
           className="aeo-key-facts rounded-xl border border-white/10 bg-premium-900/50 p-4"
@@ -471,7 +507,7 @@ export default function Home() {
           <section
             id="baggage-fee-calculator"
             data-aeo-interactive="true"
-            className="glass-panel p-6"
+            className="glass-panel p-6 scroll-mt-32"
             aria-labelledby="plan-heading"
           >
             <h2 id="plan-heading" className="text-2xl font-bold mb-2 gradient-text pb-1">
@@ -579,6 +615,10 @@ export default function Home() {
                     onChange={(e) => {
                       const nextAirline = e.target.value
                       setAirlineId(nextAirline)
+                      setBookingDate('')
+                      setDepartureDate('')
+                      setRouteScope(undefined)
+                      setBagPayment(undefined)
                       setFareFamilyId(getDefaultFareId(nextAirline, reference.fareFamilies))
                       setBenefitId('')
                       setPrepaid({ carry_on: false, checked: false })
@@ -630,30 +670,62 @@ export default function Home() {
                   />
                 </div>
                 <p id="fare-family-help" className="mt-1 text-xs text-text-muted">
-                  {selectedFare?.scope ?? 'Select the fare or bundle shown on your booking.'}
+                  {isJetBlue ? 'Choose the fare on your ticket. Rates below cover U.S. domestic flights only.' : selectedFare?.scope ?? 'Select the fare or bundle shown on your booking.'}
                 </p>
               </div>
 
+              {isJetBlue ? (
+                <div>
+                  <label htmlFor="route-scope" className="block text-sm font-medium mb-1">Route</label>
+                  <select id="route-scope" name="route-scope" className={selectClass} value={routeScope ?? ''}
+                    toolparamdescription="U.S. domestic or other itinerary"
+                    onChange={e => setRouteScope(e.target.value === 'us-domestic' ? 'us-domestic' : e.target.value === 'other' ? 'other' : undefined)}>
+                    <option value="">Choose a route</option>
+                    <option value="us-domestic">Within the U.S.</option>
+                    <option value="other">International or other</option>
+                  </select>
+                </div>
+              ) : null}
               {bookingDateApplies ? (
                 <div>
                   <label htmlFor="booking-date" className="block text-sm font-medium mb-1">
-                    Ticket booking date (optional)
+                    Ticket booking date{isJetBlue ? '' : ' (optional)'}
                   </label>
                   <input
                     type="date"
                     id="booking-date"
                     name="booking-date"
-                    toolparamdescription="Optional ticket booking date in YYYY-MM-DD format for date-dependent overweight fee bands"
+                    toolparamdescription="Ticket purchase date in YYYY-MM-DD format for date-based charges"
                     value={bookingDate}
                     className={selectClass}
                     onChange={(e) => setBookingDate(e.target.value)}
                   />
                   <p className="mt-1 text-xs text-text-muted">
-                    Used for date-dependent overweight charges.
+                    {isJetBlue ? 'For tickets booked before November 3, 2026, confirm charges in Manage Trips.' : 'Used for date-dependent overweight charges.'}
                   </p>
                 </div>
               ) : null}
 
+              {isJetBlue ? (
+                <>
+                  <div>
+                    <label htmlFor="departure-date" className="block text-sm font-medium mb-1">Departure date</label>
+                    <input type="date" id="departure-date" name="departure-date" className={selectClass}
+                      toolparamdescription="Date of this flight at the departure airport in YYYY-MM-DD format"
+                      value={departureDate} onChange={e => setDepartureDate(e.target.value)} />
+                  </div>
+                  <div>
+                    <label htmlFor="bag-payment" className="block text-sm font-medium mb-1">When will you pay for bags?</label>
+                    <select id="bag-payment" name="bag-payment" className={selectClass}
+                      toolparamdescription="Bag purchase window relative to scheduled departure"
+                      value={bagPayment ?? ''} onChange={e => setBagPayment(e.target.value === 'advance' ? 'advance' : e.target.value === 'check-in' ? 'check-in' : undefined)}>
+                      <option value="">Choose payment timing</option>
+                      <option value="advance">More than 24 hours ahead</option>
+                      <option value="check-in">Within 24 hours</option>
+                    </select>
+                  </div>
+                </>
+              ) : null}
               <div>
                 <label htmlFor="passengers" className="block text-sm font-medium text-text-muted mb-1">
                   Passengers
@@ -771,14 +843,34 @@ export default function Home() {
             ) : null}
           </div>
 
-          {airlineId === 'b6' ? (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
-              <p><strong>JetBlue off-peak estimate only.</strong> The calculator does not use
-                departure dates or bag-purchase timing, even when you verify with our live API.
-                {' '}{JETBLUE_FEE_SCOPE}{' '}
-                <a href={JETBLUE_FEE_SOURCE} className="underline">Check JetBlue&apos;s current prices</a>.
-              </p>
+          {rate ? (
+            <div className="glass-panel p-5 space-y-3" aria-live="polite">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-white">JetBlue checked bags</h3>
+                <a href={feeTable} className="text-sm text-accent-secondary underline">Official fees and dates</a>
+              </div>
+              <p className={rate.available ? 'text-sm text-sky-200' : 'text-sm text-amber-200'}>{rate.note}</p>
+              {rate.available ? (
+                <div className="grid grid-cols-2 gap-3">
+                  {[rate.first, rate.second].map((amount, i) => (
+                    <div key={amount} className="rounded-xl bg-premium-900/70 p-3">
+                      <div className="text-xs text-text-muted">{i ? 'Second bag' : 'First bag'}</div>
+                      <strong className="text-2xl text-white">{formatMoney(amount, 'USD')}</strong>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {rate.available && comparison && (
+                <p className="text-sm text-sky-100">{comparison.window}, the same bags would cost {formatMoney(comparison.total, 'USD')} total. Paying early saves {formatMoney(comparison.difference, 'USD')} if you are still eligible.</p>
+              )}
+              <p className="text-xs text-text-muted">Per person, one way, before benefits or extra charges. Last updated: 2026-12-15.</p>
             </div>
+          ) : null}
+          {!bags.some(b => b.type === 'checked') ? (
+            <button type="button" className="w-full rounded-xl border border-accent-secondary/50 p-3 text-sm font-semibold text-accent-secondary hover:bg-sky-400/10"
+              onClick={() => setExtraBags([{ id: crypto.randomUUID(), weight: null, dimensions: emptyDimensions(), baseFeePrepaid: false }])}>
+              + Add one checked bag per passenger
+            </button>
           ) : null}
           <div aria-busy={calcStatus === 'refreshing'}>
             <FeeMatrix result={activeResult} />
@@ -840,6 +932,7 @@ export default function Home() {
         </div>
       </div>
 
+      <DepartureChecklist />
       {/* CITABLE Section 1: U.S. DOT & International Baggage Protections */}
       <section
         id="dot-delayed-and-damaged-baggage-rules"
