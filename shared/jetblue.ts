@@ -14,7 +14,7 @@ export const seasonalSource = {
   id: 'b6-checked-2026-12', source_title: 'JetBlue • checked bags and peak dates',
   source_url: feeTable, verified_at: '2026-12-15', retrieved_at: '2026-12-15',
   status: 'verified' as const,
-  scope: 'U.S. domestic Main Base and Main. Booked from November 3, 2026. Payment window and departure date determine the fee.',
+  scope: 'U.S. domestic Main Base and Main. Booked from November 3, 2026. Payment window and departure date determine the fee',
 }
 const windows = [
   ['2026-12-01','2027-01-18'], ['2027-02-11','2027-02-22'],
