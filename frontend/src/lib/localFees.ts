@@ -6,6 +6,7 @@
  * network fetch failures or error banners on initial load.
  */
 
+import { jetBlueSchedule, seasonalSource, type TripPricing } from '../../../shared/jetblue.ts'
 import type {
   BagInput,
   BagLine,
@@ -239,8 +240,9 @@ function priceOneCheckedBag(
   fare: FareFamily,
   waivesFirst: boolean,
   waivesSecond: boolean,
-  bookingDate?: string,
+  trip: TripPricing,
 ): BagPrice {
+  const { bookingDate } = trip
   const warnings: string[] = []
   const linear = bag.dimensions ? bag.dimensions.length + bag.dimensions.width + bag.dimensions.height : null
   if (airline.checked_reject_weight_at != null && bag.weight != null && bag.weight >= airline.checked_reject_weight_at) {
@@ -265,7 +267,10 @@ function priceOneCheckedBag(
   const components: FeeComponent[] = []
   let status: FeeStatus = 'priced'
   let reason = label
-  if (waived) {
+  if (airline.id === 'b6' && trip.routeScope === 'other') {
+    reason = 'Confirm checked-bag fee'
+    components.push(unknown(label, 'Check your route and benefits with JetBlue.'))
+  } else if (waived) {
     status = 'waived'
     reason = `${label} waived by your selected card benefit`
   } else if (included) {
@@ -276,6 +281,16 @@ function priceOneCheckedBag(
     status = 'prepaid'
     reason = 'Base bag fee already paid'
     components.push(prepaidComponent(label))
+  } else if (airline.id === 'b6') {
+    const rate = jetBlueSchedule(trip, fare.id)
+    if (rate.available) {
+      const amount = ordinal === 1 ? rate.first : ordinal === 2 ? rate.second : base
+      components.push(amount == null ? unknown(label, 'Check this additional bag with JetBlue.') :
+        { label, amount, basis: 'sourced', note: rate.note })
+    } else {
+      reason = 'Confirm checked-bag fee'
+      components.push(unknown(label, rate.note))
+    }
   } else if (base == null) {
     components.push(unknown(label, 'Check the airline’s price for this bag on your itinerary.'))
   } else {
@@ -363,7 +378,7 @@ export function calculateLocalFees(
       const ordinal = ordinals[bag.type]
       const outcome =
         bag.type === 'checked'
-          ? priceOneCheckedBag(bag, ordinal, airline, fareFamily, waivesFirst, waivesSecond, payload.bookingDate)
+          ? priceOneCheckedBag(bag, ordinal, airline, fareFamily, waivesFirst, waivesSecond, payload)
           : priceCabinBag(bag, ordinal, airline, fareFamily, waivesCarryOn)
       const rejected = outcome.status === 'not_accepted'
       const fee = rejected ? null : totalComponents(outcome.components)
@@ -418,6 +433,7 @@ export function calculateLocalFees(
   }> = [
     { type: 'airline', record: airline },
     { type: 'fare_family', record: fareFamily },
+    ...(airline.id === 'b6' ? [{ type: 'checked_fee', record: seasonalSource }] : []),
     ...usedBenefits.map((b) => ({ type: 'benefit', record: b })),
   ]
 

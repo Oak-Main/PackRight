@@ -33,10 +33,11 @@ export interface BagInput {
   dimensions: Dimensions | null
 }
 
-export interface CalculationPayload {
+import type { TripPricing } from '../../../shared/jetblue.ts'
+
+export interface CalculationPayload extends TripPricing {
   airlineId: string
   fareFamilyId: string
-  bookingDate?: string
   passengers: Array<{ id: string; benefitIds: string[]; bags: BagInput[] }>
 }
 

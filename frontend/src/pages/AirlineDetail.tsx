@@ -198,7 +198,7 @@ export default function AirlineDetail() {
               no included bag or card benefit, booked November 3, 2026 or later and paying within 24
               hours of departure: <strong>off-peak $120</strong> ($60 each);{' '}
               <strong>holiday peak $140</strong> ($70 each, December 1, 2026 through January 18, 2027),
-              one way. The calculator uses the off-peak base price; check{' '}
+              one way. Enter both dates and your payment window in the calculator. See{' '}
               <a href={JETBLUE_FEE_SOURCE}>JetBlue&apos;s fee table</a> for your travel dates.
             </p>
           ) : <p>
@@ -245,7 +245,7 @@ export default function AirlineDetail() {
         </p>
       </Prose>
 
-      <CalculatorCta label={`Estimate my ${airline.name} baggage fees`} />
+      <CalculatorCta label={`Estimate my ${airline.name} baggage fees`} to={`/?airline=${airline.id}#baggage-fee-calculator`} />
     </>
   )
 }

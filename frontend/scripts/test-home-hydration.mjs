@@ -41,7 +41,10 @@ for (const forbidden of [
 // 2. Clean built-in hydration & immediate itemized estimate.
 assert.match(homeHtml, new RegExp(`Built-in PackRight dataset v${version.replaceAll('.', '\\.')}`))
 assert.match(homeHtml, /Baggage Fee Estimate/)
-assert.match(homeHtml, /Last updated:\s*2026-12-14/)
+assert.match(homeHtml, /Last updated:\s*2026-12-15/)
+assert.match(homeHtml, /id="departure-checklist"/)
+assert.match(homeHtml, /HAL-PBK-0087/)
+assert.match(homeHtml, /attestation-order\.html/)
 assert.match(homeHtml, /PackRight \(www\.luggageliason\.com\)/)
 
 // 3. Hard guardrails preserved on /.

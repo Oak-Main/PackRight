@@ -6,6 +6,7 @@
  * a classified 4xx with a stable error envelope and no internal detail.
  */
 
+import { calendarDate } from '../../shared/jetblue.ts'
 import type { BagInput, BagType, CalculationRequest, Dimensions } from './types.ts'
 
 export interface ApiErrorBody {
@@ -162,13 +163,20 @@ export function parseCalculationRequest(body: unknown): CalculationRequest {
     })
   }
 
-  const bookingDate = body.bookingDate
-  if (bookingDate !== undefined) {
-    const date = typeof bookingDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(bookingDate)
-      ? new Date(bookingDate + 'T00:00:00Z') : null
-    if (!date || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== bookingDate) {
-      details.push({ field: 'bookingDate', message: 'Use a valid booking date in YYYY-MM-DD format.' })
+  const { bookingDate, departureDate, routeScope, bagPayment } = body
+  for (const [field, value] of Object.entries({ bookingDate, departureDate })) {
+    if (value !== undefined && !calendarDate(value)) {
+      details.push({ field, message: 'Use a valid calendar date in YYYY-MM-DD format.' })
     }
+  }
+  if (calendarDate(bookingDate) && calendarDate(departureDate) && departureDate < bookingDate) {
+    details.push({ field: 'departureDate', message: 'Departure cannot precede booking.' })
+  }
+  if (routeScope !== undefined && routeScope !== 'us-domestic' && routeScope !== 'other') {
+    details.push({ field: 'routeScope', message: 'Select us-domestic or other.' })
+  }
+  if (bagPayment !== undefined && bagPayment !== 'advance' && bagPayment !== 'check-in') {
+    details.push({ field: 'bagPayment', message: 'Select advance or check-in.' })
   }
   const passengers: CalculationRequest['passengers'] = []
   // Ids reach the response as `paxId` and are used as React keys, so a
@@ -227,7 +235,13 @@ export function parseCalculationRequest(body: unknown): CalculationRequest {
     throw new ApiError(400, 'INVALID_REQUEST', 'One or more fields are invalid.', details)
   }
 
-  return { airlineId, fareFamilyId, passengers, ...(typeof bookingDate === 'string' && { bookingDate }) }
+  return {
+    airlineId, fareFamilyId, passengers,
+    ...(calendarDate(bookingDate) && { bookingDate }),
+    ...(calendarDate(departureDate) && { departureDate }),
+    ...((routeScope === 'us-domestic' || routeScope === 'other') && { routeScope }),
+    ...((bagPayment === 'advance' || bagPayment === 'check-in') && { bagPayment }),
+  }
 }
 
 /**

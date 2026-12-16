@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { PageHeader, Prose } from '../components/Page'
 import { API_BASE_URL } from '../lib/api'
 import { CONTACT_EMAIL, PRIVACY_EMAIL } from '../lib/seo'
-import { LAST_UPDATED, LEGAL_ENTITY, MAILING_ADDRESS_LINE, OPERATING_STATE } from '../lib/site'
+import { LEGAL_ENTITY, MAILING_ADDRESS_LINE, OPERATING_STATE } from '../lib/site'
 
 const apiHost = (() => {
   try {
@@ -24,9 +24,9 @@ export default function Privacy() {
       <Prose>
         {/* The summary paragraph is the disclosure text specified in the audit. */}
         <p className="text-white">
-          PackRight does not require an account or precise location to calculate an estimate. We send
-          the airline, fare, passenger count, selected eligible benefit, and bag details you enter to
-          our calculation service to return the estimate. We use Google Analytics 4 and Cloudflare
+          PackRight does not require an account or precise location to calculate an estimate. Your first
+          estimate runs in this browser. Only a requested verification sends your calculation inputs
+          to our calculation service. We use Google Analytics 4 and Cloudflare
           Web Analytics to understand aggregate site traffic and performance. We do not sell personal
           information. Contact{' '}
           <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> to ask privacy questions.
@@ -59,12 +59,13 @@ export default function Privacy() {
 
         <h2 id="calculation-service">The calculation service</h2>
         <p>
-          The calculator runs on a separate service at <code>{apiHost}</code>, operated by us on
-          Cloudflare Workers. When you change a selection, the site sends that service:
+          Our verification service runs at <code>{apiHost}</code>, operated by us on
+          Cloudflare Workers. When you request live estimate verification, the site sends the following to that service.
         </p>
         <ul>
           <li>the airline and fare family you selected,</li>
           <li>the number of passengers,</li>
+          <li>any booking and departure dates, route type and bag payment timing used in your estimate,</li>
           <li>the eligible card benefit you selected, if any,</li>
           <li>the bag types, weights and any measurements you entered.</li>
         </ul>
@@ -165,7 +166,7 @@ export default function Privacy() {
           {MAILING_ADDRESS_LINE}
         </address>
 
-        <p className="text-sm">Last updated {LAST_UPDATED}.</p>
+        <p className="text-sm">Last updated 2026-12-15.</p>
       </Prose>
     </>
   )
