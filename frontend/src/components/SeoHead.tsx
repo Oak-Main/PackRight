@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { OG_IMAGE, SITE_NAME, SITE_URL, resolvePageMeta } from '../lib/seo'
+import { OG_IMAGE, SITE_NAME, canonicalUrl, resolvePageMeta } from '../lib/seo'
 
 const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
@@ -24,7 +24,7 @@ export default function SeoHead() {
 
   useEffect(() => {
     const meta = resolvePageMeta(pathname)
-    const canonical = `${SITE_URL}${meta.path}`
+    const canonical = canonicalUrl(meta.path)
 
     document.title = meta.title
     setMeta('meta[name="description"]', 'name', 'description', meta.description)

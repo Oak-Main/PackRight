@@ -20,7 +20,7 @@
     },
     {
       "id": "airlines",
-      "path": "/airlines",
+      "path": "/airlines/",
       "file": "airlines/index.html",
       "title": "Airline Baggage Fees and Carry-On Limits | PackRight",
       "description": "Compare personal-item sizes, carry-on limits, checked-bag weight ceilings, direct airline policy source URLs, and UTC retrieval timestamps across 17 carriers."
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "path": "/airlines",
+      "path": "/airlines/",
       "file": "airlines/index.html",
       "section_id": "packright-airline-baggage-directory",
       "queries": [

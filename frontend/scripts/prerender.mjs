@@ -21,7 +21,7 @@ const root = resolve(here, '..')
 const distDir = join(root, 'dist')
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js')
 
-const { render, routes, notFoundMeta, siteUrl } = await import(pathToFileURL(ssrEntry).href)
+const { render, routes, notFoundMeta, canonicalUrl } = await import(pathToFileURL(ssrEntry).href)
 
 const SEO_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/
 const APP_HTML = '<!--app-html-->'
@@ -97,7 +97,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${indexable
   .map(
     (page) => `  <url>
-    <loc>${siteUrl}${page.path}</loc>
+    <loc>${canonicalUrl(page.path)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changefreq ?? 'monthly'}</changefreq>
     <priority>${(page.priority ?? 0.5).toFixed(1)}</priority>
