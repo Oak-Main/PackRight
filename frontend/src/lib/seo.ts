@@ -22,6 +22,12 @@ export const OG_IMAGE = `${SITE_URL}/og/packright-home.png`
 export const CONTACT_EMAIL = 'hello@luggageliason.com'
 export const PRIVACY_EMAIL = 'privacy@luggageliason.com'
 
+/** Cloudflare Pages serves prerendered directory indexes at slash URLs. */
+export function canonicalUrl(path: string): string {
+  if (path === '/' || path === '/404') return `${SITE_URL}${path}`
+  return `${SITE_URL}${path.replace(/\/+$/, '')}/`
+}
+
 export interface PageMeta {
   path: string
   title: string
@@ -39,7 +45,7 @@ const organization = {
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   legalName: LEGAL_ENTITY,
-  url: SITE_URL,
+  url: canonicalUrl('/'),
   description: 'PackRight is the baggage-planning tool at Luggageliason.com.',
   address: {
     '@type': 'PostalAddress',
@@ -53,7 +59,7 @@ const organization = {
     '@type': 'ContactPoint',
     contactType: 'customer support',
     email: CONTACT_EMAIL,
-    url: `${SITE_URL}/contact`,
+    url: canonicalUrl('/contact'),
   },
 }
 
@@ -63,7 +69,7 @@ const dataset = {
   '@id': `${SITE_URL}/#dataset`,
   name: `PackRight Airline Baggage Reference Dataset (v${DATASET_VERSION})`,
   version: DATASET_VERSION,
-  url: `${SITE_URL}/airlines`,
+  url: canonicalUrl('/airlines'),
   description: `Sourced personal-item dimensions, carry-on size and weight limits, checked-bag fees, overweight and oversize bands, and airline credit card bag waivers across ${airlines.length} U.S. and international carriers, paired with U.S. DOT 14 CFR § 260.5, 14 CFR § 254.4, and Montreal Convention Article 22(2) protections.`,
   dateModified: LATEST_RETRIEVED_AT || HOME_LAST_UPDATED,
   isAccessibleForFree: true,
@@ -80,7 +86,7 @@ const webApplication = {
   '@type': 'WebApplication',
   '@id': `${SITE_URL}/#webapp`,
   name: SITE_NAME,
-  url: SITE_URL,
+  url: canonicalUrl('/'),
   applicationCategory: 'TravelApplication',
   operatingSystem: 'Any modern web browser',
   browserRequirements: 'Works on initial render with built-in dataset; JavaScript enables interactive packing and live API checks.',
@@ -99,7 +105,7 @@ const breadcrumb = (trail: Array<{ name: string; path: string }>) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: item.name,
-    item: `${SITE_URL}${item.path}`,
+    item: canonicalUrl(item.path),
   })),
 })
 
@@ -299,7 +305,7 @@ const escapeJsonLd = (value: unknown): string =>
 
 /** Renders the full head fragment for a page. Used by the prerenderer. */
 export function renderHeadTags(meta: PageMeta): string {
-  const canonical = `${SITE_URL}${meta.path === '/404' ? '/404' : meta.path}`
+  const canonical = canonicalUrl(meta.path)
   const mdAlternate =
     meta.path === '/'
       ? `${SITE_URL}/index.md`

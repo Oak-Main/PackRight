@@ -29,3 +29,4 @@ export function routes(): PageMeta[] {
 
 export const notFoundMeta: PageMeta = NOT_FOUND_META
 export const siteUrl: string = SITE_URL
+export { canonicalUrl } from './lib/seo'
