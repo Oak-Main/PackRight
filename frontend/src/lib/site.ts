@@ -15,10 +15,10 @@ export const LEGAL_ENTITY = 'Oak and Main Developers LLC'
 export const OPERATING_STATE = 'California'
 
 export const MAILING_ADDRESS = {
-  street: '2108 N St.',
-  locality: 'Sacramento',
+  street: '1223 Cleveland Ave, Suite 200',
+  locality: 'San Diego',
   region: 'CA',
-  postalCode: '95816',
+  postalCode: '92103',
   country: 'US',
 } as const
 
