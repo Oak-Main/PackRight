@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PageHeader, Prose } from '../components/Page'
-import { CONTACT_EMAIL } from '../lib/seo'
+import { LEGAL_EMAIL } from '../lib/seo'
 import { LAST_UPDATED, LEGAL_ENTITY, MAILING_ADDRESS_LINE, OPERATING_STATE } from '../lib/site'
 
 export default function Terms() {
@@ -69,7 +69,7 @@ export default function Terms() {
           These terms are governed by the laws of the State of {OPERATING_STATE}, without regard to
           its conflict-of-laws rules. You and {LEGAL_ENTITY} agree that any dispute arising out of
           or relating to these terms or the site will be brought exclusively in the state or
-          federal courts located in Sacramento County, {OPERATING_STATE}, and both parties consent
+          federal courts located in San Diego County, {OPERATING_STATE}, and both parties consent
           to the personal jurisdiction of those courts.
         </p>
         <p>
@@ -80,7 +80,7 @@ export default function Terms() {
         <h2 id="notices">Notices</h2>
         <p>
           Send legal notices to {LEGAL_ENTITY}, {MAILING_ADDRESS_LINE}, or by email to{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
         </p>
 
         <h2 id="changes">Changes</h2>
@@ -91,7 +91,7 @@ export default function Terms() {
 
         <h2 id="contact">Contact</h2>
         <p>
-          Questions about these terms: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Questions about these terms: <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
         </p>
 
         <p className="text-sm">Last updated {LAST_UPDATED}.</p>
