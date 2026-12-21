@@ -20,7 +20,9 @@ export const SITE_URL = 'https://www.luggageliason.com'
 export const SITE_NAME = 'PackRight'
 export const OG_IMAGE = `${SITE_URL}/og/packright-home.png`
 export const CONTACT_EMAIL = 'hello@luggageliason.com'
-export const PRIVACY_EMAIL = 'privacy@luggageliason.com'
+export const PRIVACY_EMAIL = 'admin@oakandmain.dev'
+/** Where legal notices and questions about the terms are sent. */
+export const LEGAL_EMAIL = 'admin@oakandmain.dev'
 
 /** Cloudflare Pages serves prerendered directory indexes at slash URLs. */
 export function canonicalUrl(path: string): string {
