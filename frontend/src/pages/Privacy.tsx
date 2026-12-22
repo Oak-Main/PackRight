@@ -101,8 +101,9 @@ export default function Privacy() {
           https://tools.google.com/dlpage/gaoptout.
         </p>
         <p>
-          We do not run advertising pixels, retargeting scripts, session recording, or cross-site
-          trackers.
+          No advertising pixels, retargeting scripts or session recording run today. As the site
+          grows we plan to show ads from advertising networks, which may set cookies or similar
+          identifiers; we name each tool on this page when we turn it on.
         </p>
 
         <h2 id="retention">Retention</h2>
@@ -121,9 +122,9 @@ export default function Privacy() {
 
         <h2 id="do-not-track">Do Not Track</h2>
         <p>
-          PackRight does not track visitors across third-party websites, and does not allow third
-          parties to do so here. Because there is no cross-site tracking to switch off, the site
-          does not change its behaviour in response to a browser Do Not Track signal.
+          The analytics tools named above measure traffic on this site. The site does not change
+          its behaviour in response to a browser Do Not Track signal. Before any advertising tool
+          runs, this page will say how the site responds to a Global Privacy Control signal.
         </p>
 
         <h2 id="rights">Your rights</h2>
@@ -166,7 +167,7 @@ export default function Privacy() {
           {MAILING_ADDRESS_LINE}
         </address>
 
-        <p className="text-sm">Last updated 2026-12-15.</p>
+        <p className="text-sm">Last updated 2026-12-22.</p>
       </Prose>
     </>
   )
