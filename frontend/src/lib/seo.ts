@@ -240,6 +240,9 @@ export const STATIC_PAGES: PageMeta[] = [
 
 export const airlinePagePath = (slug: string): string => `/airlines/${slug}/baggage-fees`
 
+/** Link target for an airline page: the slash form the host serves, so a link never goes through a redirect. */
+export const airlinePageHref = (slug: string): string => `${airlinePagePath(slug)}/`
+
 export function airlinePageMeta(slug: string): PageMeta | null {
   const airline = airlines.find((a) => a.slug === slug)
   if (!airline) {

@@ -2,6 +2,7 @@ import { Lightbulb } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { CalculationResult } from '../lib/api'
 import type { Airline } from '../lib/data'
+import { airlinePageHref } from '../lib/seo'
 
 interface Props {
   result: CalculationResult | null
@@ -51,7 +52,7 @@ export default function FeeAvoidanceTips({ result, airline }: Props) {
         <>
           Some airline credit cards waive the first checked bag for the cardholder and a limited
           number of companions. PackRight models the cards it has data for on the{' '}
-          <Link to={`/airlines/${airline.slug}/baggage-fees`}>{airline.name} page</Link>, with
+          <Link to={airlinePageHref(airline.slug)}>{airline.name} page</Link>, with
           eligibility caveats.
         </>
       ),

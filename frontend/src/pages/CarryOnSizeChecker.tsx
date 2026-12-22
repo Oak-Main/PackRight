@@ -7,7 +7,7 @@ import { StatusBadge } from '../components/Provenance'
 import { airlines } from '../lib/data'
 import { fitsWithin, type Box } from '../lib/fit'
 import { formatDimensions } from '../lib/format'
-import { airlinePagePath } from '../lib/seo'
+import { airlinePageHref } from '../lib/seo'
 
 export default function CarryOnSizeChecker() {
   const baseId = useId()
@@ -127,7 +127,7 @@ export default function CarryOnSizeChecker() {
               <tr key={airline.id} className="border-t border-white/5">
                 <th scope="row" className="px-4 py-3 text-left font-medium">
                   <Link
-                    to={airlinePagePath(airline.slug)}
+                    to={airlinePageHref(airline.slug)}
                     className="text-white hover:text-accent-secondary underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
                   >
                     {airline.name}
