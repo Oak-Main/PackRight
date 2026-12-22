@@ -6,7 +6,7 @@ import { airlines, DATASET_VERSION, LATEST_RETRIEVED_AT } from '../lib/data'
 import type { Airline } from '../lib/data'
 import { formatDimensions, formatTimestamp, formatWeight } from '../lib/format'
 import { HOME_LAST_UPDATED } from '../lib/homeFaq'
-import { airlinePagePath } from '../lib/seo'
+import { airlinePageHref } from '../lib/seo'
 
 const US_MAJOR_IDS = new Set(['aa', 'dl', 'ua', 'wn', 'as', 'b6', 'ha'])
 const US_LOW_COST_IDS = new Set(['f9', 'g4', 'sy', 'bz', 'av'])
@@ -116,7 +116,7 @@ function LimitsTable({ caption, carriers }: { caption: string; carriers: Airline
               <td className="px-4 py-3 text-text-muted">{formatWeight(airline.checked_bag_weight)}</td>
               <td className="px-4 py-3">
                 <Link
-                  to={airlinePagePath(airline.slug)}
+                  to={airlinePageHref(airline.slug)}
                   className="text-accent-secondary underline underline-offset-2 hover:text-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
                 >
                   {airline.name} fees

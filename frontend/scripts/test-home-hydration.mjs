@@ -5,7 +5,7 @@
  * preserves all required disclaimers/provenance, and exposes valid WebMCP + CITABLE DOM.
  */
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -81,6 +81,17 @@ for (const airline of dataset.airlines) {
       `/airlines missing direct source URL for ${airline.name}: ${airline.source_url}`,
     )
   }
+}
+
+// 6. Links to airline pages use the slash address that the sitemap and canonicals use, and /airlines links every one.
+for (const file of (await readdir(distDir, { recursive: true })).filter((name) => name.endsWith('.html'))) {
+  const html = await readFile(join(distDir, file), 'utf8')
+  for (const [, href] of html.matchAll(/href="(\/airlines\/[^"]+)"/g)) {
+    assert.match(href, /^\/airlines\/[^/]+\/baggage-fees\/$/, `${file} links to ${href}, which redirects`)
+  }
+}
+for (const { slug } of dataset.airlines) {
+  assert.ok(airlinesHtml.includes(`href="/airlines/${slug}/baggage-fees/"`), `/airlines does not link to ${slug}`)
 }
 
 // JetBlue's displayed FAQ (including JSON-LD) and worked example must describe both scenarios.
