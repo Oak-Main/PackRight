@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 const recall = 'https://www.cpsc.gov/Recalls/2027/Alliance-Sports-Group-Recalls-HALO-Power-Banks-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-or-Burn-Hazards'
+const handWarmerRecall = 'https://www.cpsc.gov/Recalls/2027/CLAM-Outdoors-Recalls-Rechargeable-Hand-Warmers-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards'
 const models = ['HAL-PBK-0060', 'HAL-PBK-0061', 'HAL-PBK-0062', 'HAL-PBK-0063', 'HAL-PBK-0064', 'HAL-PBK-0085', 'HAL-PBK-0086', 'HAL-PBK-0087']
 const link = 'text-accent-secondary underline underline-offset-4'
 const items = [
@@ -12,10 +13,12 @@ const items = [
     <p>The <a className={link} href="https://www.cdc.gov/port-health/legal-authorities/evdorder.html">December 10 CDC entry order</a> covered certain foreign nationals present in the Democratic Republic of the Congo (DRC), Uganda or South Sudan in the prior 21 days. Its stated duration was 30 days. Check the order for exceptions and updates.</p>
     <p>The separate <a className={link} href="https://www.cdc.gov/port-health/legal-authorities/attestation-order.html">air boarding attestation</a> concerned DRC presence alone in the previous 21 days for covered travelers flying into or through the U.S. The <a className={link} href="https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22211.htm">October amendment</a> set December 18, 2026 at 8:59 p.m. Pacific as its scheduled end. Check CDC for changes before flying.</p>
   </>],
-  ['Check your power bank model', <>
+  ['Check your power bank and hand warmer models', <>
     <p>Read the label on your HALO Lipstick Power Bank. CPSC recall 27-131 covers these models due to a risk of overheating and fire.</p>
     <ul className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs font-mono">{models.map(m => <li key={m}>{m}</li>)}</ul>
-    <p>If the model matches, stop using it immediately. Follow <a className={link} href={recall}>CPSC’s free replacement and disposal instructions</a>. Check other products with <a className={link} href="https://www.cpsc.gov/Recalls">CPSC</a>.</p>
+    <p>If the model matches, stop using it immediately. Follow <a className={link} href={recall}>CPSC’s free replacement and disposal instructions</a>.</p>
+    <p>CLAM Rechargeable Hand Warmers, model OC-H01, are also recalled due to a risk of overheating and fire (CPSC recall 27-153). The model number is on the underside. Stop using them and follow the <a className={link} href={handWarmerRecall}>refund or store credit instructions</a>. This recall covers that model only.</p>
+    <p>Check other products with <a className={link} href="https://www.cpsc.gov/Recalls">CPSC</a>.</p>
   </>],
 ] as const
 
@@ -27,7 +30,7 @@ export default function DepartureChecklist() {
         <h2 className="text-xl font-bold text-white" id="departure-title">Before you fly</h2>
         <span className="text-sm text-sky-200" role="status">{done.filter(Boolean).length} of {items.length} reviewed</span>
       </div>
-      <p className="text-xs text-text-muted mt-2 mb-3">Last updated: 2026-12-15. Recheck official guidance before departure. Checkmarks clear on reload.</p>
+      <p className="text-xs text-text-muted mt-2 mb-3">Last updated: 2026-12-22. Recheck official guidance before departure. Checkmarks clear on reload.</p>
       {items.map(([title, body], i) => (
         <div key={title} className="flex items-start gap-2 border-t border-white/10">
           <label className="flex justify-center items-center min-w-11 min-h-12 cursor-pointer">
