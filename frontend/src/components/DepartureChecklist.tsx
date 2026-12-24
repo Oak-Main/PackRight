@@ -12,7 +12,7 @@ const items = [
   ['Review U.S. entry and boarding rules', <>
     <p>The <a className={link} href="https://www.cdc.gov/port-health/legal-authorities/evdorder.html">December 10 CDC entry order</a> covered certain foreign nationals present in the Democratic Republic of the Congo (DRC), Uganda or South Sudan in the prior 21 days. Its stated duration was 30 days. Check the order for exceptions and updates.</p>
     <p>Everyone boarding a flight to the U.S. from another country, including U.S. citizens, must also sign an <a className={link} href="https://www.cdc.gov/port-health/legal-authorities/attestation-order.html">air boarding attestation</a> unless CDC has exempted them. It states that you have not been in the DRC in the previous 21 days, and airport connections there count. Your airline collects it before boarding.</p>
-    <p>The <a className={link} href="https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26019.htm">current order</a> runs through March 18, 2027 at 8:59 p.m. Pacific. CDC can change or end it sooner, so check before flying.</p>
+    <p>The <a className={link} href="https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26019.htm">current order</a> runs through March 18, 2027 at 11:59 p.m. Eastern. CDC can change or end it sooner, so check before flying.</p>
   </>],
   ['Check your power bank and hand warmer models', <>
     <p>Read the label on your HALO Lipstick Power Bank. CPSC recall 27-131 covers these models due to a risk of overheating and fire.</p>
