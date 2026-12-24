@@ -11,7 +11,7 @@ export interface HomeFaqEntry {
   answer: string
 }
 
-export const HOME_LAST_UPDATED = '2026-12-15'
+export const HOME_LAST_UPDATED = '2026-12-24'
 
 export const HOME_FAQS: HomeFaqEntry[] = [
   {
@@ -27,6 +27,6 @@ export const HOME_FAQS: HomeFaqEntry[] = [
   {
     question: 'How does PackRight check carry-on fit and keep fee estimates accurate?',
     answer:
-      'PackRight sorts both your bag dimensions and the airline allowance from longest to shortest side so bags are checked in any orientation, hydrates immediately from its built-in sourced dataset (v1.2.1) with direct airline source links and UTC retrieval dates, and marks unavailable or dynamic charges as Not priced rather than guessing. Fee estimates are not a quote; confirm final allowances on your airline Manage Booking page and check TSA.gov before flying.',
+      'PackRight sorts both your bag dimensions and the airline allowance from longest to shortest side so bags are checked in any orientation, hydrates immediately from its built-in sourced dataset (v1.3.0) with direct airline source links and UTC retrieval dates, and marks unavailable or dynamic charges as Not priced rather than guessing. Fee estimates are not a quote; confirm final allowances on your airline Manage Booking page and check TSA.gov before flying.',
   },
 ]

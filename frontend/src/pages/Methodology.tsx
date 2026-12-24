@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { CalculatorCta, PageHeader, Prose } from '../components/Page'
-import { RETRIEVAL_MAX_AGE_DAYS, REVIEW_INTERVAL_DAYS, airlines, isReviewPending } from '../lib/data'
+import { RETRIEVAL_MAX_AGE_DAYS, REVIEW_INTERVAL_DAYS, airlines, hasSourceCheck, isReviewPending } from '../lib/data'
 import { CONTACT_EMAIL } from '../lib/seo'
 import { LAST_UPDATED } from '../lib/site'
 
 export default function Methodology() {
   // Derived from the dataset rather than written out by hand: a claim that the
   // page makes about its own records has to be true of the records it ships.
-  const pendingCount = airlines.filter((a) => isReviewPending(a)).length
+  const uncheckedCount = airlines.filter((a) => !hasSourceCheck(a)).length
+  const dueCount = airlines.filter((a) => hasSourceCheck(a) && isReviewPending(a)).length
 
   return (
     <>
@@ -98,16 +99,17 @@ export default function Methodology() {
         <p>
           Records are due for review every {REVIEW_INTERVAL_DAYS} days, and every airline&rsquo;s
           source page is re-read at least every {RETRIEVAL_MAX_AGE_DAYS} days. A record that has never
-          been verified, or whose check is older than the review interval, is labelled{' '}
-          <strong>Review pending</strong> wherever it appears, and any estimate built on it carries
-          the same label. We do not make savings claims from a record in that state.
+          been verified is labelled <strong>Review pending</strong>. A record whose check is older
+          than the review interval is labelled <strong>Review due</strong> with the date of that
+          check. Any estimate built on either carries the same label. We do not make savings claims from a record in that state.
         </p>
         <p>
           PackRight currently models {airlines.length} airlines.{' '}
           <strong>
-            {pendingCount === 0
+            {uncheckedCount === 0
               ? 'Every airline record has been checked against the airline source listed beside it, and the date that page was read is shown with it.'
-              : `${pendingCount} of ${airlines.length} airline records are still marked “Review pending”: they have not been checked against the airline sources listed beside them.`}
+              : `${uncheckedCount} of ${airlines.length} airline records ${uncheckedCount === 1 ? 'has' : 'have'} not been checked against the airline source listed beside ${uncheckedCount === 1 ? 'it' : 'them'}.`}
+            {dueCount > 0 ? ` ${dueCount} ${dueCount === 1 ? 'is' : 'are'} due for another check.` : ''}
           </strong>{' '}
           Treat the tool as a planning guide, and check the source page if your airline has changed
           its policy.

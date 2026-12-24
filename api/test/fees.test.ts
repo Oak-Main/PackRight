@@ -178,6 +178,34 @@ test('Southwest Basic (formerly Wanna Get Away): two checked bags cost the publi
   assert.equal(result.hasUnpricedItems, false)
 })
 
+const STANDARD = { length: 25, width: 15, height: 10 }
+
+test('Southwest: Choice and Choice Preferred charge for two bags, Choice Extra includes them', () => {
+  const two = [bag('checked', STANDARD, 40), bag('checked', STANDARD, 40)]
+  assert.equal(run('wn', 'wn-choice', two).totalFee, 100)
+  assert.equal(run('wn', 'wn-choice-preferred', two).totalFee, 100)
+  assert.equal(run('wn', 'wn-choice-extra', two).totalFee, 0)
+  assert.equal(run('wn', 'wn-choice-extra', [...two, bag('checked', STANDARD, 40)]).totalFee, 150)
+})
+
+test('the Southwest card waives the first bag only, for the holder and companions', () => {
+  const two = [bag('checked', STANDARD, 40), bag('checked', STANDARD, 40)]
+  const result = run('wn', 'wn-wanna', two, { benefitIds: ['wn-rapid-rewards'], passengers: 2 })
+  assert.deepEqual(result.passengerBreakdown.map((p) => p.paxFee), [55, 55])
+})
+
+test('the Delta card waives two bags for the holder and only the first for a companion', () => {
+  const two = [bag('checked', STANDARD, 40), bag('checked', STANDARD, 40)]
+  const result = run('dl', 'dl-main', two, { benefitIds: ['dl-gold'], passengers: 2 })
+  assert.deepEqual(result.passengerBreakdown.map((p) => p.paxFee), [0, 55])
+})
+
+test('the Delta card does not waive the fee for an overweight or oversize bag', () => {
+  const card = { benefitIds: ['dl-gold'] }
+  assert.equal(run('dl', 'dl-main', [bag('checked', STANDARD, 60)], card).totalFee, 145) // 45 + 100
+  assert.equal(run('dl', 'dl-main', [bag('checked', { length: 40, width: 20, height: 10 }, 40)], card).totalFee, 245) // 45 + 200
+})
+
 /* ---------------------------------------------------------------- *
  * Benefits and companion limits
  * ---------------------------------------------------------------- */

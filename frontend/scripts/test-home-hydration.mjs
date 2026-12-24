@@ -41,10 +41,13 @@ for (const forbidden of [
 // 2. Clean built-in hydration & immediate itemized estimate.
 assert.match(homeHtml, new RegExp(`Built-in PackRight dataset v${version.replaceAll('.', '\\.')}`))
 assert.match(homeHtml, /Baggage Fee Estimate/)
-assert.match(homeHtml, /Last updated:\s*2026-12-15/)
+assert.match(homeHtml, /Last updated:\s*2026-12-24/)
 assert.match(homeHtml, /id="departure-checklist"/)
 assert.match(homeHtml, /HAL-PBK-0087/)
 assert.match(homeHtml, /attestation-order\.html/)
+assert.match(homeHtml, /March 18, 2027/)
+assert.match(homeHtml, /OC-H01/)
+assert.equal(homeHtml.includes('December 18, 2026'), false, 'the expired attestation end date is back')
 assert.match(homeHtml, /PackRight \(www\.luggageliason\.com\)/)
 
 // 3. Hard guardrails preserved on /.
@@ -67,7 +70,7 @@ for (const ldType of ['"Organization"', '"WebApplication"', '"Dataset"', '"FAQPa
 
 // 5. /airlines preserves every carrier, direct policy source URL, and retrieval timestamp.
 assert.match(airlinesHtml, /id="packright-airline-baggage-directory"/)
-assert.match(airlinesHtml, /Last updated:\s*2026-12-15/)
+assert.match(airlinesHtml, /Last updated:\s*2026-12-24/)
 for (const airline of dataset.airlines) {
   assert.equal(
     airlinesHtml.includes(airline.name),
@@ -103,6 +106,16 @@ assert.match(jetBlueHtml, /\$70 first \/ \$85 second/)
 assert.match(jetBlueHtml, /November 3, 2026/)
 assert.match(jetBlueHtml, /January 18, 2027/)
 assert.match(jetBlueHtml, /https:\/\/www\.jetblue\.com\/legal\/fees#checked-bags/)
+
+// A page may say a figure was never checked only when its record has no check date.
+for (const airline of dataset.airlines) {
+  const html = await readFile(join(distDir, 'airlines', airline.slug, 'baggage-fees', 'index.html'), 'utf8')
+  const checked = airline.status === 'verified' && !!airline.verified_at
+  assert.equal(html.includes('has not yet been checked against the airline source'), !checked, `${airline.name}: wrong check wording`)
+}
+const southwestHtml = await readFile(join(distDir, 'airlines', 'southwest-airlines', 'baggage-fees', 'index.html'), 'utf8')
+assert.match(southwestHtml, /Choice Extra: included/)
+assert.match(southwestHtml, /Southwest Rapid Rewards credit card/)
 
 console.log(
   `Hydration & AEO smoke tests passed: / hydrates cleanly on dataset v${version} (0 error banners) and /airlines preserves all ${dataset.airlines.length} carriers with source URLs.`,

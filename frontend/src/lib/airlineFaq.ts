@@ -11,7 +11,7 @@
  */
 
 import type { Airline } from './data'
-import { faresForAirline, isReviewPending } from './data'
+import { faresForAirline, hasSourceCheck, isReviewPending } from './data'
 import { formatDimensions, formatDate, formatMoney } from './format'
 
 export interface FaqEntry {
@@ -48,14 +48,17 @@ function personalItemClause(airline: Airline): string {
 export function airlineFaqs(airline: Airline): FaqEntry[] {
   const entries: FaqEntry[] = []
 
-  // Derived from the record, not hard-coded. A fixed "not yet checked" sentence
-  // is right today -- every record is unverified -- but it would keep saying so
-  // after a steward verified the record, contradicting the badge next to it.
-  const provenance = (record: Airline): string =>
-    isReviewPending(record)
-      ? 'This figure has not yet been checked against the airline source, so confirm it before you travel.'
-      : `PackRight last checked this against the airline's own page on ${formatDate(record.verified_at)}. ` +
-        'Airlines can change a policy at any time, so confirm it before you travel.'
+  // Three states, not two. A check that has aged past the review interval is
+  // still a check, so it must not be described as one that never happened.
+  const provenance = (record: Airline): string => {
+    if (!hasSourceCheck(record)) {
+      return 'This figure has not yet been checked against the airline source, so confirm it before you travel.'
+    }
+    const checked = `PackRight last checked this against the airline's own page on ${formatDate(record.verified_at)}. `
+    return checked + (isReviewPending(record)
+      ? 'It is due for another check, so confirm it before you travel.'
+      : 'Airlines can change a policy at any time, so confirm it before you travel.')
+  }
 
   const unverified = provenance(airline)
 

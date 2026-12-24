@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { BagLine, CalculationResult } from '../lib/api'
 import { formatDate, formatDimensions, formatMoney } from '../lib/format'
 import { ProvenanceNote, ReviewPendingBanner, StatusBadge } from './Provenance'
+import { hasSourceCheck } from '../lib/data'
 import { BIN_LABELS } from '../lib/bins'
 
 function BagRow({ bag }: { bag: BagLine }) {
@@ -120,7 +121,10 @@ export default function FeeMatrix({ result }: { result: CalculationResult | null
 
       {result.dataQuality?.reviewPending ? (
         <div className="mb-6">
-          <ReviewPendingBanner reviewIntervalDays={result.dataQuality.reviewIntervalDays} />
+          <ReviewPendingBanner
+            neverChecked={result.dataQuality.pendingRecords.some((r) => !hasSourceCheck(r))}
+            reviewIntervalDays={result.dataQuality.reviewIntervalDays}
+          />
         </div>
       ) : null}
 

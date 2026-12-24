@@ -262,7 +262,12 @@ function priceOneCheckedBag(
   const label = ordinal === 1 ? 'First checked bag' : ordinal === 2 ? 'Second checked bag' : `Checked bag ${ordinal}`
   const base =
     ordinal === 1 ? fare.first_checked_fee : ordinal === 2 ? fare.second_checked_fee : fare.third_plus_checked_fee
-  const waived = (ordinal === 1 && waivesFirst) || (ordinal === 2 && waivesSecond)
+  // Delta's card waiver covers a standard bag only. An overweight or oversize bag
+  // pays the ordinary bag fee as well as the excess charge.
+  const waiverExcluded = airline.id === 'dl' && (waivesFirst || waivesSecond) && (
+    (airline.checked_bag_weight != null && bag.weight != null && bag.weight > airline.checked_bag_weight) ||
+    (airline.checked_bag_linear_dim != null && linear != null && linear > airline.checked_bag_linear_dim + EPSILON))
+  const waived = !waiverExcluded && ((ordinal === 1 && waivesFirst) || (ordinal === 2 && waivesSecond))
   const included = base === 0
   const components: FeeComponent[] = []
   let status: FeeStatus = 'priced'
@@ -365,7 +370,8 @@ export function calculateLocalFees(
     const pax = payload.passengers[paxIndex]
     const paxBenefits = coverage.get(paxIndex) ?? []
     const waivesFirst = paxBenefits.some((b) => !!b.waives_first_checked)
-    const waivesSecond = paxBenefits.some((b) => !!b.waives_second_checked)
+    // A second-bag waiver belongs to the cardholder. Companions get the first bag only.
+    const waivesSecond = paxBenefits.some((b) => !!b.waives_second_checked && (pax.benefitIds ?? []).includes(b.id))
     const waivesCarryOn = paxBenefits.some((b) => !!b.waives_carry_on)
 
     const bags: BagLine[] = []

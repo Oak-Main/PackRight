@@ -100,9 +100,13 @@ export function ProvenanceNote({ record, className = '' }: { record: SourceLike;
 
 /**
  * The banner shown above any estimate built on unverified or stale records.
- * Deliberately blunt: the numbers below have not been confirmed against source.
+ * Says which of the two it is: never checked, or checked and due for another look.
  */
-export function ReviewPendingBanner({ reviewIntervalDays = 30 }: { reviewIntervalDays?: number }) {
+export function ReviewPendingBanner({ neverChecked, reviewIntervalDays = 30 }: {
+  /** True when at least one record behind the page has never been compared with its source. */
+  neverChecked: boolean
+  reviewIntervalDays?: number
+}) {
   return (
     <div
       className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 flex gap-3"
@@ -111,11 +115,12 @@ export function ReviewPendingBanner({ reviewIntervalDays = 30 }: { reviewInterva
     >
       <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="text-sm text-amber-100/90 space-y-1">
-        <p className="font-medium text-amber-200">Review pending</p>
+        <p className="font-medium text-amber-200">{neverChecked ? 'Review pending' : 'Review due'}</p>
         <p>
-          At least one figure behind this estimate has not been checked against its airline source, or
-          was last checked more than {reviewIntervalDays} days ago. Treat it as a planning guide, not a
-          price.{' '}
+          {neverChecked
+            ? 'At least one figure here has not been checked against its source yet.'
+            : `These figures were checked against their sources, but at least one is due for its ${reviewIntervalDays}-day review.`}{' '}
+          Treat this as a planning guide, not a price.{' '}
           <a
             href="/methodology"
             className="underline underline-offset-2 hover:text-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
