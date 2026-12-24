@@ -238,6 +238,10 @@ export const faresForAirline = (airlineId: string): FareFamily[] =>
 export const benefitsForAirline = (airlineId: string): Benefit[] =>
   benefits.filter((b) => b.airline_id === airlineId)
 
+/** True when someone has compared this record with its source, however long ago. */
+export const hasSourceCheck = (record: { status: RecordStatus; verified_at: string | null }): boolean =>
+  record.status === 'verified' && !!record.verified_at && !Number.isNaN(Date.parse(record.verified_at))
+
 /**
  * True when a record has never been verified, or is past either review clock.
  *

@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { CalculatorCta, PageHeader, Prose } from '../components/Page'
 import { ProvenanceNote, ReviewPendingBanner } from '../components/Provenance'
 import NotFound from './NotFound'
-import { airlineBySlug, benefitsForAirline, faresForAirline, isReviewPending, retiredAirlines } from '../lib/data'
+import { airlineBySlug, benefitsForAirline, faresForAirline, hasSourceCheck, isReviewPending, retiredAirlines } from '../lib/data'
 import { airlineFaqs, JETBLUE_FEE_SCOPE, JETBLUE_FEE_SOURCE } from '../lib/airlineFaq'
 import { formatDimensions, formatMoney, formatWeight } from '../lib/format'
 
@@ -37,7 +37,7 @@ export default function AirlineDetail() {
 
       {pending ? (
         <div className="mb-8 max-w-3xl">
-          <ReviewPendingBanner />
+          <ReviewPendingBanner neverChecked={![airline, ...fares].every(hasSourceCheck)} />
         </div>
       ) : null}
 
@@ -159,7 +159,7 @@ export default function AirlineDetail() {
                 <ul className="mt-2 text-sm text-text-muted space-y-1 list-disc pl-5">
                   <li>
                     {benefit.waives_first_checked ? 'Waives the first checked bag' : 'Does not waive a checked bag'}
-                    {benefit.waives_second_checked ? ' and the second checked bag' : ''}
+                    {benefit.waives_second_checked ? ', plus the second checked bag for the cardholder only' : ''}
                     {benefit.waives_carry_on ? '. Also waives a carry-on where the fare excludes one' : ''}
                     .
                   </li>

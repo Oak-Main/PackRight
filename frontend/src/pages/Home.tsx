@@ -517,22 +517,21 @@ export default function Home() {
               An itemised baggage fee estimate, with the source behind every figure.
             </p>
 
-            {/* Honest dataset provenance badge — hydrates cleanly from built-in dataset v1.2.1 with zero initial error banner. */}
+            {/* Honest dataset provenance badge — hydrates cleanly from the built-in dataset with zero initial error banner. */}
             <div role="status" aria-live="polite" className="mb-5 space-y-2">
               {referenceStatus === 'bundled' ? (
-                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs text-emerald-100 space-y-2">
-                  <p className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
+                <div className="rounded-xl border border-white/10 bg-premium-900/40 p-3 text-xs text-text-muted space-y-2">
+                  <p>
                     <span>
-                      {`Built-in PackRight dataset v${DATASET_VERSION} — verified source rules${
-                        latestCheckLabel ? ` (checked ${latestCheckLabel})` : ''
-                      }.`}
+                      {`Built-in PackRight dataset v${DATASET_VERSION}.${
+                        latestCheckLabel ? ` Newest source read: ${latestCheckLabel}.` : ''
+                      } Each figure shows its own check date.`}
                     </span>
                   </p>
                   <button
                     type="button"
                     onClick={handleRefreshLiveRules}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 px-2.5 py-1 text-xs font-medium text-emerald-100 hover:bg-emerald-500/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
                   >
                     <RefreshCw className="w-3 h-3" aria-hidden="true" />
                     Check live API rules
@@ -784,7 +783,7 @@ export default function Home() {
                 </div>
                 <p id="benefit-help" className="mt-1 text-xs text-text-muted">
                   Card benefits only. Elite status is not modelled yet. A waiver is applied to the
-                  cardholder plus that card&rsquo;s companion limit.
+                  cardholder plus that card&rsquo;s companion limit. A free second bag covers the cardholder only.
                 </p>
               </div>
 
