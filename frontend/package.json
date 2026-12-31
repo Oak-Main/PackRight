@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && npm run check:data-freshness && npm run build:client && npm run build:ssr && npm run prerender && npm run test:hydration && npm run budget",
+    "build": "npm run typecheck && npm run check:data-freshness && npm run build:client && npm run build:ssr && npm run prerender && npm run symbiotic:geo && npm run test:hydration && npm run budget",
+    "symbiotic:geo": "node ../scripts/build-symbiotic-geo.mjs --dist-dir dist --domain-id dom_luggageliason --canonical-origin https://www.luggageliason.com --brand-name \"PackRight (www.luggageliason.com)\" --vertical CALCULATOR_UTILITY --citation https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.5 --citation https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-254/section-254.4",
     "lint": "oxlint .",
     "preview": "vite preview",
     "typecheck": "tsc -b",

@@ -1,0 +1,56 @@
+name: Symbiotic AEO + GEO Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: symbiotic-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  symbiotic-aeo-geo:
+    name: Symbiotic AEO + GEO Lint (AGL-001..AGL-006)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Capture PR diff
+        run: git diff "origin/${{ github.base_ref }}...HEAD" > /tmp/caller-pr.diff
+
+      - name: Run Symbiotic AEO + GEO Linter
+        run: |
+          node scripts/aeo-geo-lint.mjs \
+            --workspace-dir . \
+            --dist-dir frontend/dist \
+            --domain-id dom_luggageliason \
+            --canonical-origin https://www.luggageliason.com \
+            --vertical CALCULATOR_UTILITY \
+            --layout-lock-status STANDARD \
+            --diff-file /tmp/caller-pr.diff \
+            --report-out /tmp/aeo-geo-lint-report.json
+
+      - name: Upload AEO + GEO lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-geo-lint-report
+          path: /tmp/aeo-geo-lint-report.json
+          if-no-files-found: ignore
