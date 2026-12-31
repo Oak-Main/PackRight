@@ -87,7 +87,7 @@ function Footer() {
 
         <div className="text-center text-sm text-text-muted space-y-2">
           <p>PackRight is the baggage-planning tool at Luggageliason.com.</p>
-          <p className="max-w-2xl mx-auto">
+          <p className="max-w-2xl mx-auto" data-geo-methodology="true">
             Fee estimates are not a quote. Airline size, weight and fee rules can change without
             notice. Confirm your allowance and final price with the airline before travel.
           </p>
